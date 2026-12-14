@@ -1,0 +1,30 @@
+# Build products and packaged releases
+/target/
+/dist/
+/dist-*/
+/tools/
+*.exe
+*.pdb
+*.zip
+*.log
+*.tmp
+*.partial
+__pycache__/
+*.py[cod]
+
+# Local data
+/config/
+/lyrics/
+/WebView*/
+/Preview-*/
+/wallpapers/custom/
+/media/已移除/
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

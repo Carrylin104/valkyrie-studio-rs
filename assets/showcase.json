@@ -1,0 +1,2021 @@
+[
+  {
+    "id": "paper_water",
+    "title": "喝水打卡",
+    "category": "paper",
+    "subtitle": "记录每一杯，午夜自动归零",
+    "description": "点「记一杯」或「撤销」，小屏同步显示记录。可在「饮水记录」设置个人目标和杯子容量。",
+    "featured": true,
+    "vk03": {
+      "background": "wallpaper",
+      "wallpaper": "paper_water",
+      "shade": 0,
+      "elements": []
+    },
+    "b360": {
+      "background": "wallpaper",
+      "wallpaper": "paper_water",
+      "shade": 0,
+      "elements": []
+    }
+  },
+  {
+    "id": "paper_timer",
+    "title": "快捷计时",
+    "category": "paper",
+    "subtitle": "一键开始短时倒数",
+    "description": "轻触 3、5、10 或 15 分钟即开始计时。到时画面变色，不响铃。点「计时控制」可自定时长。",
+    "featured": false,
+    "vk03": {
+      "background": "wallpaper",
+      "wallpaper": "paper_timer",
+      "shade": 0,
+      "elements": []
+    },
+    "b360": {
+      "background": "wallpaper",
+      "wallpaper": "paper_timer",
+      "shade": 0,
+      "elements": []
+    }
+  },
+  {
+    "id": "paper_tasks",
+    "title": "三件事",
+    "category": "paper",
+    "subtitle": "手边的待办清单",
+    "description": "可编辑 3 条待办。点击机箱屏上的事项即可勾选或取消，水冷屏会同步完成进度。清单跨日保留。",
+    "featured": true,
+    "vk03": {
+      "background": "wallpaper",
+      "wallpaper": "paper_tasks",
+      "shade": 0,
+      "elements": []
+    },
+    "b360": {
+      "background": "wallpaper",
+      "wallpaper": "paper_tasks",
+      "shade": 0,
+      "elements": []
+    }
+  },
+  {
+    "id": "paper_days",
+    "title": "重要日",
+    "category": "paper",
+    "subtitle": "纪念日与倒计时",
+    "description": "填写事件和日期。到期当天显示「今天」，之后自动改为已过去的天数。默认显示距离元旦的天数。",
+    "featured": false,
+    "vk03": {
+      "background": "wallpaper",
+      "wallpaper": "paper_days",
+      "shade": 0,
+      "elements": []
+    },
+    "b360": {
+      "background": "wallpaper",
+      "wallpaper": "paper_days",
+      "shade": 0,
+      "elements": []
+    }
+  },
+  {
+    "id": "paper_shift",
+    "title": "下班时刻",
+    "category": "paper",
+    "subtitle": "工作时间与下班倒数",
+    "description": "设置每天的上下班时间，支持跨午夜。上班前显示距离开始的时间，工作中显示剩余小时和分钟。",
+    "featured": false,
+    "vk03": {
+      "background": "wallpaper",
+      "wallpaper": "paper_shift",
+      "shade": 0,
+      "elements": []
+    },
+    "b360": {
+      "background": "wallpaper",
+      "wallpaper": "paper_shift",
+      "shade": 0,
+      "elements": []
+    }
+  },
+  {
+    "id": "paper_year",
+    "title": "一年有几天",
+    "category": "paper",
+    "subtitle": "年历与时间进度",
+    "description": "每个圆点代表一天，橙圈标出今天。小屏同时显示今天、本周和本月的进度，本周从周一开始。",
+    "featured": false,
+    "vk03": {
+      "background": "wallpaper",
+      "wallpaper": "paper_year",
+      "shade": 0,
+      "elements": []
+    },
+    "b360": {
+      "background": "wallpaper",
+      "wallpaper": "paper_year",
+      "shade": 0,
+      "elements": []
+    }
+  },
+  {
+    "id": "rain_study",
+    "title": "雨夜自习室",
+    "category": "utility",
+    "subtitle": "雨声窗景与专注倒计时",
+    "description": "轻触机箱屏开始、暂停或重置计时。在「创意模式」可以切换 15、25、45 或 60 分钟。水冷屏显示时钟。",
+    "featured": true,
+    "vk03": {
+      "background": "wallpaper",
+      "wallpaper": "rain_study",
+      "shade": 3,
+      "elements": [
+        {
+          "kind": "box",
+          "x": 34,
+          "y": 32,
+          "w": 345,
+          "h": 296,
+          "size": 28,
+          "color": "#0c1121",
+          "opacity": 73,
+          "radius": 23
+        },
+        {
+          "kind": "focus_status",
+          "x": 56,
+          "y": 60,
+          "w": 301,
+          "h": 42,
+          "size": 27,
+          "color": "#ffcd8e"
+        },
+        {
+          "kind": "focus_timer",
+          "x": 52,
+          "y": 102,
+          "w": 309,
+          "h": 115,
+          "size": 123,
+          "color": "#ffffff"
+        },
+        {
+          "kind": "button",
+          "x": 60,
+          "y": 237,
+          "w": 156,
+          "h": 57,
+          "size": 23,
+          "color": "#2a1920",
+          "text": "",
+          "action": "pomodoro:toggle",
+          "bg": "#ffcd8e",
+          "alpha": 86,
+          "radius": 13
+        },
+        {
+          "kind": "button",
+          "x": 228,
+          "y": 237,
+          "w": 124,
+          "h": 57,
+          "size": 23,
+          "color": "#ffffff",
+          "text": "重置",
+          "action": "pomodoro:reset",
+          "bg": "#433c42",
+          "alpha": 86,
+          "radius": 13
+        }
+      ]
+    },
+    "b360": {
+      "background": "wallpaper",
+      "wallpaper": "rain_study",
+      "shade": 25,
+      "elements": [
+        {
+          "kind": "time",
+          "x": 14,
+          "y": 15,
+          "w": 292,
+          "h": 78,
+          "size": 82,
+          "color": "#ffffff"
+        },
+        {
+          "kind": "date",
+          "x": 15,
+          "y": 93,
+          "w": 290,
+          "h": 36,
+          "size": 22,
+          "color": "#ffcd8e"
+        }
+      ]
+    }
+  },
+  {
+    "id": "jade_peaks",
+    "title": "青山月历",
+    "category": "utility",
+    "subtitle": "山水时钟与本月日历",
+    "description": "机箱屏显示时间和星期，水冷屏展示完整月历，自动圈出今天。每周从周一开始。",
+    "featured": true,
+    "vk03": {
+      "background": "wallpaper",
+      "wallpaper": "jade_peaks",
+      "shade": 0,
+      "elements": [
+        {
+          "kind": "box",
+          "x": 42,
+          "y": 70,
+          "w": 354,
+          "h": 217,
+          "size": 28,
+          "color": "#0b302a",
+          "opacity": 74,
+          "radius": 24
+        },
+        {
+          "kind": "time",
+          "x": 57,
+          "y": 84,
+          "w": 325,
+          "h": 114,
+          "size": 125,
+          "color": "#fff8df"
+        },
+        {
+          "kind": "line",
+          "x": 191,
+          "y": 209,
+          "w": 56,
+          "h": 6,
+          "size": 28,
+          "color": "#ffbc73"
+        },
+        {
+          "kind": "date",
+          "x": 65,
+          "y": 222,
+          "w": 309,
+          "h": 43,
+          "size": 26,
+          "color": "#ffedbf"
+        }
+      ]
+    },
+    "b360": {
+      "background": "wallpaper",
+      "wallpaper": "jade_peaks",
+      "shade": 0,
+      "elements": [
+        {
+          "kind": "calendar",
+          "x": 11,
+          "y": 8,
+          "w": 298,
+          "h": 224,
+          "size": 23,
+          "color": "#fff5d6",
+          "bg": "#082d24",
+          "alpha": 85,
+          "radius": 18
+        }
+      ]
+    }
+  },
+  {
+    "id": "blue_line",
+    "title": "海岸速递",
+    "category": "utility",
+    "subtitle": "上下行网速与下载曲线",
+    "description": "机箱屏显示当前下载、上传速度和下载趋势。水冷屏显示时钟，曲线按最近的峰值自动缩放。",
+    "featured": true,
+    "vk03": {
+      "background": "wallpaper",
+      "wallpaper": "blue_line",
+      "shade": 2,
+      "elements": [
+        {
+          "kind": "box",
+          "x": 30,
+          "y": 36,
+          "w": 354,
+          "h": 288,
+          "size": 28,
+          "color": "#062944",
+          "opacity": 78,
+          "radius": 22
+        },
+        {
+          "kind": "text",
+          "x": 57,
+          "y": 54,
+          "w": 80,
+          "h": 42,
+          "size": 23,
+          "color": "#a9ffeb",
+          "text": "下载",
+          "align": "left"
+        },
+        {
+          "kind": "download",
+          "x": 137,
+          "y": 51,
+          "w": 218,
+          "h": 48,
+          "size": 32,
+          "color": "#ffffff",
+          "align": "right"
+        },
+        {
+          "kind": "net_graph",
+          "x": 56,
+          "y": 115,
+          "w": 300,
+          "h": 91,
+          "size": 26,
+          "color": "#8bffea"
+        },
+        {
+          "kind": "line",
+          "x": 57,
+          "y": 226,
+          "w": 298,
+          "h": 6,
+          "size": 22,
+          "color": "#7fc6de",
+          "opacity": 45
+        },
+        {
+          "kind": "text",
+          "x": 57,
+          "y": 250,
+          "w": 80,
+          "h": 44,
+          "size": 23,
+          "color": "#ffda95",
+          "text": "上传",
+          "align": "left"
+        },
+        {
+          "kind": "upload",
+          "x": 137,
+          "y": 248,
+          "w": 218,
+          "h": 48,
+          "size": 32,
+          "color": "#ffffff",
+          "align": "right"
+        }
+      ]
+    },
+    "b360": {
+      "background": "wallpaper",
+      "wallpaper": "blue_line",
+      "shade": 5,
+      "elements": [
+        {
+          "kind": "time",
+          "x": 13,
+          "y": 142,
+          "w": 294,
+          "h": 86,
+          "size": 90,
+          "color": "#ffffff",
+          "bg": "#052637",
+          "alpha": 70,
+          "radius": 15
+        }
+      ]
+    }
+  },
+  {
+    "id": "summit_glow",
+    "title": "雪峰工作站",
+    "category": "utility",
+    "subtitle": "系统盘空间与开机时长",
+    "description": "机箱屏显示本机系统盘可用空间和运行时间。水冷屏显示 CPU、内存占用和核显温度。",
+    "featured": false,
+    "vk03": {
+      "background": "wallpaper",
+      "wallpaper": "summit_glow",
+      "shade": 10,
+      "elements": [
+        {
+          "kind": "time",
+          "x": 39,
+          "y": 39,
+          "w": 335,
+          "h": 109,
+          "size": 123,
+          "color": "#ffffff",
+          "align": "left"
+        },
+        {
+          "kind": "date",
+          "x": 47,
+          "y": 150,
+          "w": 313,
+          "h": 41,
+          "size": 26,
+          "color": "#ffe5c9",
+          "align": "left"
+        },
+        {
+          "kind": "disk_free",
+          "x": 43,
+          "y": 222,
+          "w": 324,
+          "h": 49,
+          "size": 26,
+          "color": "#ffffff",
+          "alpha": 72,
+          "bg": "#091d37"
+        },
+        {
+          "kind": "uptime",
+          "x": 43,
+          "y": 278,
+          "w": 324,
+          "h": 49,
+          "size": 25,
+          "color": "#ffdaa8",
+          "alpha": 72,
+          "bg": "#091d37"
+        }
+      ]
+    },
+    "b360": {
+      "background": "wallpaper",
+      "wallpaper": "summit_glow",
+      "shade": 15,
+      "elements": [
+        {
+          "kind": "cpu",
+          "x": 28,
+          "y": 24,
+          "w": 264,
+          "h": 56,
+          "size": 35,
+          "color": "#ffffff",
+          "alpha": 75
+        },
+        {
+          "kind": "ram",
+          "x": 28,
+          "y": 91,
+          "w": 264,
+          "h": 56,
+          "size": 35,
+          "color": "#bdefff",
+          "alpha": 75
+        },
+        {
+          "kind": "temp",
+          "x": 28,
+          "y": 158,
+          "w": 264,
+          "h": 56,
+          "size": 35,
+          "color": "#ffdaa8",
+          "alpha": 75
+        }
+      ]
+    }
+  },
+  {
+    "id": "cloud_whale",
+    "title": "云海鲸歌",
+    "category": "clock",
+    "subtitle": "星光时钟与温度环",
+    "description": "机箱屏显示时间与负载，水冷屏显示显卡温度和显存。",
+    "featured": true,
+    "vk03": {
+      "background": "ambient",
+      "wallpaper": "cloud_whale",
+      "shade": 8,
+      "elements": [
+        {
+          "kind": "time",
+          "x": 29,
+          "y": 53,
+          "w": 285,
+          "h": 124,
+          "size": 141,
+          "color": "#ffffff",
+          "align": "left"
+        },
+        {
+          "kind": "date",
+          "x": 40,
+          "y": 174,
+          "w": 290,
+          "h": 45,
+          "size": 29,
+          "color": "#a2dbff",
+          "align": "left"
+        },
+        {
+          "kind": "line",
+          "x": 41,
+          "y": 246,
+          "w": 43,
+          "h": 6,
+          "size": 28,
+          "color": "#9cfcf0"
+        },
+        {
+          "kind": "cpu",
+          "x": 38,
+          "y": 269,
+          "w": 136,
+          "h": 51,
+          "size": 26,
+          "color": "#9cfcf0",
+          "align": "left"
+        },
+        {
+          "kind": "ram",
+          "x": 170,
+          "y": 269,
+          "w": 148,
+          "h": 51,
+          "size": 26,
+          "color": "#ffffff",
+          "align": "left"
+        }
+      ]
+    },
+    "b360": {
+      "background": "ambient",
+      "wallpaper": "cloud_whale",
+      "shade": 50,
+      "elements": [
+        {
+          "kind": "ring",
+          "x": 64,
+          "y": 1,
+          "w": 192,
+          "h": 192,
+          "size": 47,
+          "color": "#a2dbff"
+        },
+        {
+          "kind": "vram",
+          "x": 34,
+          "y": 179,
+          "w": 252,
+          "h": 46,
+          "size": 27,
+          "color": "#ffffff",
+          "bg": "#081124",
+          "alpha": 53,
+          "radius": 13
+        }
+      ]
+    }
+  },
+  {
+    "id": "aurora_camp",
+    "title": "极光营地",
+    "category": "monitor",
+    "subtitle": "双核仪表与负载曲线",
+    "description": "用两只仪表追踪处理器负载和显卡温度，水冷屏显示时钟。",
+    "featured": false,
+    "vk03": {
+      "background": "ambient",
+      "wallpaper": "aurora_camp",
+      "shade": 16,
+      "elements": [
+        {
+          "kind": "box",
+          "x": 30,
+          "y": 29,
+          "w": 276,
+          "h": 301,
+          "size": 28,
+          "color": "#081124",
+          "opacity": 66,
+          "radius": 18
+        },
+        {
+          "kind": "box",
+          "x": 329,
+          "y": 29,
+          "w": 275,
+          "h": 301,
+          "size": 28,
+          "color": "#081124",
+          "opacity": 66,
+          "radius": 18
+        },
+        {
+          "kind": "cpu_ring",
+          "x": 58,
+          "y": 45,
+          "w": 220,
+          "h": 220,
+          "size": 54,
+          "color": "#9cfcf0"
+        },
+        {
+          "kind": "ring",
+          "x": 356,
+          "y": 45,
+          "w": 220,
+          "h": 220,
+          "size": 54,
+          "color": "#ffda9b"
+        },
+        {
+          "kind": "cpu_graph",
+          "x": 61,
+          "y": 258,
+          "w": 218,
+          "h": 44,
+          "size": 28,
+          "color": "#9cfcf0"
+        },
+        {
+          "kind": "gpu_graph",
+          "x": 356,
+          "y": 258,
+          "w": 219,
+          "h": 44,
+          "size": 28,
+          "color": "#ffda9b"
+        },
+        {
+          "kind": "time",
+          "x": 635,
+          "y": 34,
+          "w": 290,
+          "h": 101,
+          "size": 108,
+          "color": "#ffffff"
+        },
+        {
+          "kind": "ram",
+          "x": 654,
+          "y": 150,
+          "w": 247,
+          "h": 49,
+          "size": 32,
+          "color": "#9cfcf0",
+          "alpha": 74
+        },
+        {
+          "kind": "temp",
+          "x": 654,
+          "y": 211,
+          "w": 247,
+          "h": 49,
+          "size": 32,
+          "color": "#ffffff",
+          "alpha": 74
+        },
+        {
+          "kind": "download",
+          "x": 654,
+          "y": 272,
+          "w": 247,
+          "h": 49,
+          "size": 32,
+          "color": "#ffffff",
+          "alpha": 74
+        }
+      ]
+    },
+    "b360": {
+      "background": "ambient",
+      "wallpaper": "aurora_camp",
+      "shade": 26,
+      "elements": [
+        {
+          "kind": "time",
+          "x": 16,
+          "y": 63,
+          "w": 288,
+          "h": 97,
+          "size": 109,
+          "color": "#ffffff"
+        },
+        {
+          "kind": "date",
+          "x": 20,
+          "y": 151,
+          "w": 280,
+          "h": 42,
+          "size": 23,
+          "color": "#9cfcf0"
+        }
+      ]
+    }
+  },
+  {
+    "id": "twilight_harbor",
+    "title": "暮色港湾",
+    "category": "clock",
+    "subtitle": "海湾时钟与一键调暗",
+    "description": "机箱屏显示大字时钟，轻触右下角切换夜间亮度。",
+    "featured": true,
+    "vk03": {
+      "background": "wallpaper",
+      "wallpaper": "twilight_harbor",
+      "shade": 29,
+      "elements": [
+        {
+          "kind": "line",
+          "x": 52,
+          "y": 253,
+          "w": 53,
+          "h": 7,
+          "size": 28,
+          "color": "#ffda9b"
+        },
+        {
+          "kind": "time",
+          "x": 36,
+          "y": 43,
+          "w": 400,
+          "h": 148,
+          "size": 170,
+          "color": "#ffffff",
+          "align": "left"
+        },
+        {
+          "kind": "date",
+          "x": 46,
+          "y": 186,
+          "w": 326,
+          "h": 45,
+          "size": 30,
+          "color": "#ffda9b",
+          "align": "left"
+        },
+        {
+          "kind": "button",
+          "x": 751,
+          "y": 270,
+          "w": 164,
+          "h": 52,
+          "size": 23,
+          "color": "#ffffff",
+          "text": "调暗 / 恢复",
+          "action": "dim:toggle",
+          "bg": "#081124",
+          "alpha": 86,
+          "radius": 13
+        }
+      ]
+    },
+    "b360": {
+      "background": "wallpaper",
+      "wallpaper": "twilight_harbor",
+      "shade": 47,
+      "elements": [
+        {
+          "kind": "ring",
+          "x": 64,
+          "y": 1,
+          "w": 192,
+          "h": 192,
+          "size": 47,
+          "color": "#ffda9b"
+        },
+        {
+          "kind": "temp",
+          "x": 34,
+          "y": 179,
+          "w": 252,
+          "h": 46,
+          "size": 27,
+          "color": "#ffffff",
+          "bg": "#081124",
+          "alpha": 53,
+          "radius": 13
+        }
+      ]
+    }
+  },
+  {
+    "id": "cyber_alley",
+    "title": "雨夜电台",
+    "category": "music",
+    "subtitle": "专辑封面与同步歌词",
+    "description": "霓虹雨幕下的音乐控制台，水冷屏同步显示歌词。",
+    "featured": false,
+    "vk03": {
+      "background": "ambient",
+      "wallpaper": "cyber_alley",
+      "shade": 37,
+      "elements": [
+        {
+          "kind": "cover",
+          "x": 38,
+          "y": 35,
+          "w": 290,
+          "h": 290,
+          "size": 28,
+          "color": "#ffa895",
+          "alpha": 76,
+          "radius": 19
+        },
+        {
+          "kind": "track",
+          "x": 362,
+          "y": 40,
+          "w": 547,
+          "h": 78,
+          "size": 59,
+          "color": "#ffffff",
+          "align": "left"
+        },
+        {
+          "kind": "artist",
+          "x": 366,
+          "y": 118,
+          "w": 544,
+          "h": 43,
+          "size": 32,
+          "color": "#ffa895",
+          "align": "left"
+        },
+        {
+          "kind": "bars",
+          "x": 366,
+          "y": 163,
+          "w": 542,
+          "h": 81,
+          "size": 28,
+          "color": "#ffa895"
+        },
+        {
+          "kind": "button",
+          "x": 366,
+          "y": 267,
+          "w": 152,
+          "h": 52,
+          "size": 23,
+          "color": "#ffffff",
+          "text": "上一首",
+          "action": "media:prev",
+          "bg": "#081124",
+          "alpha": 86,
+          "radius": 13
+        },
+        {
+          "kind": "button",
+          "x": 535,
+          "y": 267,
+          "w": 205,
+          "h": 52,
+          "size": 23,
+          "color": "#081124",
+          "text": "播放 / 暂停",
+          "action": "media:play_pause",
+          "bg": "#ffa895",
+          "alpha": 86,
+          "radius": 13
+        },
+        {
+          "kind": "button",
+          "x": 757,
+          "y": 267,
+          "w": 152,
+          "h": 52,
+          "size": 23,
+          "color": "#ffffff",
+          "text": "下一首",
+          "action": "media:next",
+          "bg": "#081124",
+          "alpha": 86,
+          "radius": 13
+        }
+      ]
+    },
+    "b360": {
+      "background": "ambient",
+      "wallpaper": "cyber_alley",
+      "shade": 45,
+      "elements": [
+        {
+          "kind": "time",
+          "x": 20,
+          "y": 23,
+          "w": 280,
+          "h": 90,
+          "size": 97,
+          "color": "#ffffff"
+        },
+        {
+          "kind": "lyrics",
+          "x": 14,
+          "y": 109,
+          "w": 292,
+          "h": 48,
+          "size": 25,
+          "color": "#ffc6ab"
+        },
+        {
+          "kind": "bars",
+          "x": 31,
+          "y": 165,
+          "w": 258,
+          "h": 43,
+          "size": 28,
+          "color": "#ffc6ab"
+        }
+      ]
+    }
+  },
+  {
+    "id": "sakura_shrine",
+    "title": "樱落山间",
+    "category": "motion",
+    "subtitle": "飘落花瓣与日历",
+    "description": "动态樱花留给机箱屏，时间与日期放在水冷屏。",
+    "featured": false,
+    "vk03": {
+      "background": "ambient",
+      "wallpaper": "sakura_shrine",
+      "shade": 3,
+      "elements": [
+        {
+          "kind": "date",
+          "x": 42,
+          "y": 263,
+          "w": 286,
+          "h": 54,
+          "size": 27,
+          "color": "#ffffff",
+          "alpha": 72,
+          "radius": 14
+        },
+        {
+          "kind": "button",
+          "x": 760,
+          "y": 264,
+          "w": 154,
+          "h": 52,
+          "size": 23,
+          "color": "#ffffff",
+          "text": "下一场景",
+          "action": "scene:next",
+          "bg": "#081124",
+          "alpha": 86,
+          "radius": 13
+        }
+      ]
+    },
+    "b360": {
+      "background": "ambient",
+      "wallpaper": "sakura_shrine",
+      "shade": 45,
+      "elements": [
+        {
+          "kind": "time",
+          "x": 16,
+          "y": 63,
+          "w": 288,
+          "h": 97,
+          "size": 109,
+          "color": "#ffffff"
+        },
+        {
+          "kind": "date",
+          "x": 20,
+          "y": 151,
+          "w": 280,
+          "h": 42,
+          "size": 23,
+          "color": "#ffbad8"
+        }
+      ]
+    }
+  },
+  {
+    "id": "wormhole_cosmos",
+    "title": "深空引力",
+    "category": "monitor",
+    "subtitle": "显卡与内存监控",
+    "description": "左侧保留星云全景，右侧集中显示温度、功耗、显存和内存。",
+    "featured": true,
+    "vk03": {
+      "background": "ambient",
+      "wallpaper": "wormhole_cosmos",
+      "shade": 6,
+      "elements": [
+        {
+          "kind": "ring",
+          "x": 624,
+          "y": 0,
+          "w": 218,
+          "h": 218,
+          "size": 49,
+          "color": "#a2dbff"
+        },
+        {
+          "kind": "temp",
+          "x": 535,
+          "y": 221,
+          "w": 184,
+          "h": 49,
+          "size": 29,
+          "color": "#a2dbff",
+          "alpha": 48
+        },
+        {
+          "kind": "vram",
+          "x": 739,
+          "y": 221,
+          "w": 185,
+          "h": 49,
+          "size": 29,
+          "color": "#ffffff",
+          "alpha": 48
+        },
+        {
+          "kind": "gpu",
+          "x": 535,
+          "y": 279,
+          "w": 184,
+          "h": 49,
+          "size": 29,
+          "color": "#ffffff",
+          "alpha": 48
+        },
+        {
+          "kind": "ram",
+          "x": 739,
+          "y": 279,
+          "w": 185,
+          "h": 49,
+          "size": 29,
+          "color": "#a2dbff",
+          "alpha": 48
+        }
+      ]
+    },
+    "b360": {
+      "background": "ambient",
+      "wallpaper": "wormhole_cosmos",
+      "shade": 33,
+      "elements": [
+        {
+          "kind": "cpu_ring",
+          "x": 69,
+          "y": 3,
+          "w": 180,
+          "h": 180,
+          "size": 43,
+          "color": "#d5c6ff"
+        },
+        {
+          "kind": "cpu_graph",
+          "x": 44,
+          "y": 151,
+          "w": 232,
+          "h": 31,
+          "size": 28,
+          "color": "#a2dbff"
+        },
+        {
+          "kind": "time",
+          "x": 46,
+          "y": 177,
+          "w": 228,
+          "h": 60,
+          "size": 52,
+          "color": "#ffffff"
+        }
+      ]
+    }
+  },
+  {
+    "id": "biolum_shore",
+    "title": "蓝调潮汐",
+    "category": "music",
+    "subtitle": "海蓝频谱与播放控制",
+    "description": "横向频谱随音乐跳动，触控键可切歌或暂停。",
+    "featured": true,
+    "vk03": {
+      "background": "ambient",
+      "wallpaper": "biolum_shore",
+      "shade": 28,
+      "elements": [
+        {
+          "kind": "box",
+          "x": 28,
+          "y": 22,
+          "w": 570,
+          "h": 132,
+          "size": 28,
+          "color": "#081124",
+          "opacity": 58,
+          "radius": 18
+        },
+        {
+          "kind": "track",
+          "x": 46,
+          "y": 30,
+          "w": 540,
+          "h": 77,
+          "size": 50,
+          "color": "#ffffff",
+          "align": "left"
+        },
+        {
+          "kind": "artist",
+          "x": 47,
+          "y": 103,
+          "w": 528,
+          "h": 44,
+          "size": 27,
+          "color": "#9cfcf0",
+          "align": "left"
+        },
+        {
+          "kind": "time",
+          "x": 686,
+          "y": 31,
+          "w": 228,
+          "h": 78,
+          "size": 76,
+          "color": "#ffffff"
+        },
+        {
+          "kind": "bars",
+          "x": 47,
+          "y": 152,
+          "w": 862,
+          "h": 87,
+          "size": 28,
+          "color": "#9cfcf0"
+        },
+        {
+          "kind": "button",
+          "x": 45,
+          "y": 267,
+          "w": 182,
+          "h": 52,
+          "size": 23,
+          "color": "#ffffff",
+          "text": "上一首",
+          "action": "media:prev",
+          "bg": "#081124",
+          "alpha": 86,
+          "radius": 13
+        },
+        {
+          "kind": "button",
+          "x": 238,
+          "y": 267,
+          "w": 202,
+          "h": 52,
+          "size": 23,
+          "color": "#081124",
+          "text": "播放 / 暂停",
+          "action": "media:play_pause",
+          "bg": "#9cfcf0",
+          "alpha": 86,
+          "radius": 13
+        },
+        {
+          "kind": "button",
+          "x": 451,
+          "y": 267,
+          "w": 182,
+          "h": 52,
+          "size": 23,
+          "color": "#ffffff",
+          "text": "下一首",
+          "action": "media:next",
+          "bg": "#081124",
+          "alpha": 86,
+          "radius": 13
+        },
+        {
+          "kind": "button",
+          "x": 772,
+          "y": 267,
+          "w": 143,
+          "h": 52,
+          "size": 23,
+          "color": "#ffffff",
+          "text": "静音",
+          "action": "media:mute",
+          "bg": "#081124",
+          "alpha": 86,
+          "radius": 13
+        }
+      ]
+    },
+    "b360": {
+      "background": "ambient",
+      "wallpaper": "biolum_shore",
+      "shade": 38,
+      "elements": [
+        {
+          "kind": "cover",
+          "x": 85,
+          "y": 15,
+          "w": 150,
+          "h": 150,
+          "size": 28,
+          "color": "#9cfcf0",
+          "bg": "#081124",
+          "alpha": 65
+        },
+        {
+          "kind": "lyrics",
+          "x": 17,
+          "y": 175,
+          "w": 286,
+          "h": 45,
+          "size": 24,
+          "color": "#9cfcf0"
+        }
+      ]
+    }
+  },
+  {
+    "id": "crimson_torii",
+    "title": "朱樱雾境",
+    "category": "clock",
+    "subtitle": "右对齐时钟与负载环",
+    "description": "时钟靠右，左侧保留雾林与鸟居。水冷屏查看处理器负载。",
+    "featured": false,
+    "vk03": {
+      "background": "ambient",
+      "wallpaper": "crimson_torii",
+      "shade": 31,
+      "elements": [
+        {
+          "kind": "seconds",
+          "x": 441,
+          "y": 43,
+          "w": 463,
+          "h": 116,
+          "size": 106,
+          "color": "#ffffff",
+          "align": "right"
+        },
+        {
+          "kind": "date",
+          "x": 600,
+          "y": 159,
+          "w": 300,
+          "h": 48,
+          "size": 27,
+          "color": "#ffbad8",
+          "align": "right"
+        },
+        {
+          "kind": "temp",
+          "x": 709,
+          "y": 262,
+          "w": 194,
+          "h": 55,
+          "size": 30,
+          "color": "#ffffff",
+          "alpha": 70
+        }
+      ]
+    },
+    "b360": {
+      "background": "ambient",
+      "wallpaper": "crimson_torii",
+      "shade": 42,
+      "elements": [
+        {
+          "kind": "cpu_ring",
+          "x": 60,
+          "y": 0,
+          "w": 200,
+          "h": 200,
+          "size": 44,
+          "color": "#ffbad8"
+        },
+        {
+          "kind": "ram",
+          "x": 29,
+          "y": 180,
+          "w": 262,
+          "h": 50,
+          "size": 30,
+          "color": "#ffbad8",
+          "alpha": 65
+        }
+      ]
+    }
+  },
+  {
+    "id": "synthwave_road",
+    "title": "落日公路",
+    "category": "music",
+    "subtitle": "合成波频谱与曲名",
+    "description": "让当前曲名和音频频谱沿着落日公路铺开。",
+    "featured": false,
+    "vk03": {
+      "background": "ambient",
+      "wallpaper": "synthwave_road",
+      "shade": 17,
+      "elements": [
+        {
+          "kind": "box",
+          "x": 37,
+          "y": 30,
+          "w": 367,
+          "h": 102,
+          "size": 28,
+          "color": "#081124",
+          "opacity": 71,
+          "radius": 18
+        },
+        {
+          "kind": "track",
+          "x": 55,
+          "y": 32,
+          "w": 329,
+          "h": 58,
+          "size": 40,
+          "color": "#ffffff",
+          "align": "left"
+        },
+        {
+          "kind": "artist",
+          "x": 54,
+          "y": 86,
+          "w": 332,
+          "h": 40,
+          "size": 25,
+          "color": "#ffbad8",
+          "align": "left"
+        },
+        {
+          "kind": "bars",
+          "x": 52,
+          "y": 202,
+          "w": 857,
+          "h": 110,
+          "size": 28,
+          "color": "#ffbad8"
+        },
+        {
+          "kind": "button",
+          "x": 485,
+          "y": 47,
+          "w": 121,
+          "h": 52,
+          "size": 23,
+          "color": "#ffffff",
+          "text": "上一首",
+          "action": "media:prev",
+          "bg": "#081124",
+          "alpha": 86,
+          "radius": 13
+        },
+        {
+          "kind": "button",
+          "x": 615,
+          "y": 47,
+          "w": 164,
+          "h": 52,
+          "size": 23,
+          "color": "#081124",
+          "text": "播放 / 暂停",
+          "action": "media:play_pause",
+          "bg": "#ffbad8",
+          "alpha": 86,
+          "radius": 13
+        },
+        {
+          "kind": "button",
+          "x": 788,
+          "y": 47,
+          "w": 121,
+          "h": 52,
+          "size": 23,
+          "color": "#ffffff",
+          "text": "下一首",
+          "action": "media:next",
+          "bg": "#081124",
+          "alpha": 86,
+          "radius": 13
+        }
+      ]
+    },
+    "b360": {
+      "background": "ambient",
+      "wallpaper": "synthwave_road",
+      "shade": 47,
+      "elements": [
+        {
+          "kind": "time",
+          "x": 20,
+          "y": 23,
+          "w": 280,
+          "h": 90,
+          "size": 97,
+          "color": "#ffffff"
+        },
+        {
+          "kind": "lyrics",
+          "x": 14,
+          "y": 109,
+          "w": 292,
+          "h": 48,
+          "size": 25,
+          "color": "#ffbad8"
+        },
+        {
+          "kind": "bars",
+          "x": 31,
+          "y": 165,
+          "w": 258,
+          "h": 43,
+          "size": 28,
+          "color": "#ffbad8"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ocean",
+    "title": "潮汐漫游",
+    "category": "motion",
+    "subtitle": "跨屏鱼群与水下时钟",
+    "description": "两块屏幕共用一个水下世界，鱼群游过屏幕交界。",
+    "featured": false,
+    "vk03": {
+      "background": "ocean",
+      "wallpaper": "aurora_camp",
+      "shade": 0,
+      "elements": [
+        {
+          "kind": "time",
+          "x": 39,
+          "y": 24,
+          "w": 226,
+          "h": 81,
+          "size": 88,
+          "color": "#ffffff",
+          "align": "left"
+        },
+        {
+          "kind": "date",
+          "x": 42,
+          "y": 104,
+          "w": 260,
+          "h": 35,
+          "size": 22,
+          "color": "#9cfcf0",
+          "align": "left"
+        }
+      ]
+    },
+    "b360": {
+      "background": "ocean",
+      "wallpaper": "aurora_camp",
+      "shade": 0,
+      "elements": [
+        {
+          "kind": "temp",
+          "x": 60,
+          "y": 178,
+          "w": 200,
+          "h": 45,
+          "size": 26,
+          "color": "#9cfcf0",
+          "alpha": 54
+        }
+      ]
+    }
+  },
+  {
+    "id": "orbit",
+    "title": "星轨巡航",
+    "category": "monitor",
+    "subtitle": "星轨动画与负载曲线",
+    "description": "星球和彗星跨过两块屏幕，右侧显示处理器与显卡负载。",
+    "featured": false,
+    "vk03": {
+      "background": "orbit",
+      "wallpaper": "aurora_camp",
+      "shade": 7,
+      "elements": [
+        {
+          "kind": "time",
+          "x": 34,
+          "y": 46,
+          "w": 280,
+          "h": 111,
+          "size": 120,
+          "color": "#ffffff",
+          "align": "left"
+        },
+        {
+          "kind": "date",
+          "x": 42,
+          "y": 160,
+          "w": 264,
+          "h": 43,
+          "size": 26,
+          "color": "#d5c6ff",
+          "align": "left"
+        },
+        {
+          "kind": "cpu",
+          "x": 47,
+          "y": 265,
+          "w": 168,
+          "h": 55,
+          "size": 30,
+          "color": "#d5c6ff",
+          "alpha": 65
+        },
+        {
+          "kind": "ram",
+          "x": 228,
+          "y": 265,
+          "w": 163,
+          "h": 55,
+          "size": 30,
+          "color": "#ffffff",
+          "alpha": 65
+        },
+        {
+          "kind": "box",
+          "x": 590,
+          "y": 28,
+          "w": 328,
+          "h": 304,
+          "size": 28,
+          "color": "#100d24",
+          "opacity": 79,
+          "radius": 18
+        },
+        {
+          "kind": "cpu",
+          "x": 618,
+          "y": 40,
+          "w": 260,
+          "h": 52,
+          "size": 31,
+          "color": "#9cfcf0",
+          "align": "left"
+        },
+        {
+          "kind": "cpu_graph",
+          "x": 618,
+          "y": 99,
+          "w": 267,
+          "h": 55,
+          "size": 28,
+          "color": "#9cfcf0"
+        },
+        {
+          "kind": "line",
+          "x": 618,
+          "y": 175,
+          "w": 268,
+          "h": 6,
+          "size": 28,
+          "color": "#d5c6ff",
+          "opacity": 18
+        },
+        {
+          "kind": "gpu",
+          "x": 618,
+          "y": 192,
+          "w": 250,
+          "h": 52,
+          "size": 31,
+          "color": "#ffda9b",
+          "align": "left"
+        },
+        {
+          "kind": "gpu_graph",
+          "x": 618,
+          "y": 249,
+          "w": 267,
+          "h": 53,
+          "size": 28,
+          "color": "#ffda9b"
+        }
+      ]
+    },
+    "b360": {
+      "background": "orbit",
+      "wallpaper": "aurora_camp",
+      "shade": 28,
+      "elements": [
+        {
+          "kind": "ring",
+          "x": 64,
+          "y": 1,
+          "w": 192,
+          "h": 192,
+          "size": 47,
+          "color": "#ffda9b"
+        },
+        {
+          "kind": "vram",
+          "x": 34,
+          "y": 179,
+          "w": 252,
+          "h": 46,
+          "size": 27,
+          "color": "#ffffff",
+          "bg": "#081124",
+          "alpha": 53,
+          "radius": 13
+        }
+      ]
+    }
+  },
+  {
+    "id": "autumn_camp",
+    "title": "枫林小憩",
+    "category": "clock",
+    "subtitle": "暖色日历与专注计时",
+    "description": "用暖色时钟陪你专注，轻触机箱屏控制番茄钟。",
+    "featured": false,
+    "vk03": {
+      "background": "wallpaper",
+      "wallpaper": "autumn_camp",
+      "shade": 4,
+      "elements": [
+        {
+          "kind": "box",
+          "x": 32,
+          "y": 34,
+          "w": 355,
+          "h": 289,
+          "size": 28,
+          "color": "#2d1a18",
+          "opacity": 70,
+          "radius": 18
+        },
+        {
+          "kind": "date",
+          "x": 61,
+          "y": 57,
+          "w": 301,
+          "h": 44,
+          "size": 30,
+          "color": "#ffda9b"
+        },
+        {
+          "kind": "time",
+          "x": 47,
+          "y": 103,
+          "w": 323,
+          "h": 123,
+          "size": 146,
+          "color": "#ffffff"
+        },
+        {
+          "kind": "button",
+          "x": 75,
+          "y": 246,
+          "w": 268,
+          "h": 52,
+          "size": 23,
+          "color": "#081124",
+          "text": "开始 / 暂停专注",
+          "action": "pomodoro:toggle",
+          "bg": "#ffda9b",
+          "alpha": 86,
+          "radius": 13
+        }
+      ]
+    },
+    "b360": {
+      "background": "wallpaper",
+      "wallpaper": "autumn_camp",
+      "shade": 45,
+      "elements": [
+        {
+          "kind": "seconds",
+          "x": 16,
+          "y": 63,
+          "w": 288,
+          "h": 97,
+          "size": 109,
+          "color": "#ffffff"
+        },
+        {
+          "kind": "date",
+          "x": 20,
+          "y": 151,
+          "w": 280,
+          "h": 42,
+          "size": 23,
+          "color": "#ffda9b"
+        }
+      ]
+    }
+  },
+  {
+    "id": "cyber_neon",
+    "title": "霓虹脉冲",
+    "category": "monitor",
+    "subtitle": "处理器与显卡仪表",
+    "description": "机箱屏展示硬件读数，水冷屏追踪温度与功耗。",
+    "featured": false,
+    "vk03": {
+      "background": "ambient",
+      "wallpaper": "cyber_neon",
+      "shade": 28,
+      "elements": [
+        {
+          "kind": "box",
+          "x": 30,
+          "y": 29,
+          "w": 276,
+          "h": 301,
+          "size": 28,
+          "color": "#081124",
+          "opacity": 66,
+          "radius": 18
+        },
+        {
+          "kind": "box",
+          "x": 329,
+          "y": 29,
+          "w": 275,
+          "h": 301,
+          "size": 28,
+          "color": "#081124",
+          "opacity": 66,
+          "radius": 18
+        },
+        {
+          "kind": "cpu_ring",
+          "x": 58,
+          "y": 45,
+          "w": 220,
+          "h": 220,
+          "size": 54,
+          "color": "#6ee9ff"
+        },
+        {
+          "kind": "ring",
+          "x": 356,
+          "y": 45,
+          "w": 220,
+          "h": 220,
+          "size": 54,
+          "color": "#ffda9b"
+        },
+        {
+          "kind": "cpu_graph",
+          "x": 61,
+          "y": 258,
+          "w": 218,
+          "h": 44,
+          "size": 28,
+          "color": "#6ee9ff"
+        },
+        {
+          "kind": "gpu_graph",
+          "x": 356,
+          "y": 258,
+          "w": 219,
+          "h": 44,
+          "size": 28,
+          "color": "#ffda9b"
+        },
+        {
+          "kind": "time",
+          "x": 635,
+          "y": 34,
+          "w": 290,
+          "h": 101,
+          "size": 108,
+          "color": "#ffffff"
+        },
+        {
+          "kind": "ram",
+          "x": 654,
+          "y": 150,
+          "w": 247,
+          "h": 49,
+          "size": 32,
+          "color": "#6ee9ff",
+          "alpha": 74
+        },
+        {
+          "kind": "temp",
+          "x": 654,
+          "y": 211,
+          "w": 247,
+          "h": 49,
+          "size": 32,
+          "color": "#ffffff",
+          "alpha": 74
+        },
+        {
+          "kind": "download",
+          "x": 654,
+          "y": 272,
+          "w": 247,
+          "h": 49,
+          "size": 32,
+          "color": "#ffffff",
+          "alpha": 74
+        }
+      ]
+    },
+    "b360": {
+      "background": "ambient",
+      "wallpaper": "cyber_neon",
+      "shade": 47,
+      "elements": [
+        {
+          "kind": "ring",
+          "x": 64,
+          "y": 1,
+          "w": 192,
+          "h": 192,
+          "size": 47,
+          "color": "#6ee9ff"
+        },
+        {
+          "kind": "temp",
+          "x": 34,
+          "y": 179,
+          "w": 252,
+          "h": 46,
+          "size": 27,
+          "color": "#ffffff",
+          "bg": "#081124",
+          "alpha": 53,
+          "radius": 13
+        }
+      ]
+    }
+  },
+  {
+    "id": "pixel_cybercity",
+    "title": "像素街角",
+    "category": "motion",
+    "subtitle": "像素街景与网络速率",
+    "description": "街景粒子配合底部网速条，水冷屏保留日期和时钟。",
+    "featured": false,
+    "vk03": {
+      "background": "ambient",
+      "wallpaper": "pixel_cybercity",
+      "shade": 8,
+      "elements": [
+        {
+          "kind": "download",
+          "x": 43,
+          "y": 266,
+          "w": 209,
+          "h": 52,
+          "size": 28,
+          "color": "#9cfcf0",
+          "alpha": 78
+        },
+        {
+          "kind": "upload",
+          "x": 266,
+          "y": 266,
+          "w": 209,
+          "h": 52,
+          "size": 28,
+          "color": "#ffffff",
+          "alpha": 78
+        },
+        {
+          "kind": "time",
+          "x": 699,
+          "y": 249,
+          "w": 218,
+          "h": 78,
+          "size": 70,
+          "color": "#ffffff",
+          "alpha": 68
+        }
+      ]
+    },
+    "b360": {
+      "background": "ambient",
+      "wallpaper": "pixel_cybercity",
+      "shade": 46,
+      "elements": [
+        {
+          "kind": "time",
+          "x": 16,
+          "y": 63,
+          "w": 288,
+          "h": 97,
+          "size": 109,
+          "color": "#ffffff"
+        },
+        {
+          "kind": "date",
+          "x": 20,
+          "y": 151,
+          "w": 280,
+          "h": 42,
+          "size": 23,
+          "color": "#9cfcf0"
+        }
+      ]
+    }
+  },
+  {
+    "id": "edgerunners_night",
+    "title": "霓虹夜航",
+    "category": "motion",
+    "subtitle": "雨幕街景与触控按键",
+    "description": "用机箱屏切换场景和亮度，水冷屏显示显卡数据。",
+    "featured": false,
+    "vk03": {
+      "background": "ambient",
+      "wallpaper": "edgerunners_night",
+      "shade": 9,
+      "elements": [
+        {
+          "kind": "button",
+          "x": 40,
+          "y": 259,
+          "w": 158,
+          "h": 52,
+          "size": 23,
+          "color": "#ffffff",
+          "text": "上一场景",
+          "action": "scene:prev",
+          "bg": "#081124",
+          "alpha": 86,
+          "radius": 13
+        },
+        {
+          "kind": "button",
+          "x": 211,
+          "y": 259,
+          "w": 158,
+          "h": 52,
+          "size": 23,
+          "color": "#ffffff",
+          "text": "下一场景",
+          "action": "scene:next",
+          "bg": "#081124",
+          "alpha": 86,
+          "radius": 13
+        },
+        {
+          "kind": "button",
+          "x": 724,
+          "y": 259,
+          "w": 182,
+          "h": 52,
+          "size": 23,
+          "color": "#ffffff",
+          "text": "调暗 / 恢复",
+          "action": "dim:toggle",
+          "bg": "#081124",
+          "alpha": 86,
+          "radius": 13
+        }
+      ]
+    },
+    "b360": {
+      "background": "ambient",
+      "wallpaper": "edgerunners_night",
+      "shade": 42,
+      "elements": [
+        {
+          "kind": "ring",
+          "x": 64,
+          "y": 1,
+          "w": 192,
+          "h": 192,
+          "size": 47,
+          "color": "#d5c6ff"
+        },
+        {
+          "kind": "temp",
+          "x": 34,
+          "y": 179,
+          "w": 252,
+          "h": 46,
+          "size": 27,
+          "color": "#ffffff",
+          "bg": "#081124",
+          "alpha": 53,
+          "radius": 13
+        }
+      ]
+    }
+  }
+]

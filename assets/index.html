@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN" data-skin="pearl" data-tone="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Valkyrie Studio 4.4 · 双屏工作台</title>
+<link rel="stylesheet" href="/studio.css">
+<link rel="stylesheet" href="/showcase.css">
+<script defer src="/studio.js"></script>
+<script defer src="/layout.js"></script>
+<script defer src="/showcase.js"></script>
+</head>
+<body>
+<aside id="rail">
+  <header class="brand">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" aria-hidden="true" width="40" height="40" fill="none">
+  <defs>
+    <linearGradient id="sky42" x1="20" y1="3" x2="105" y2="129" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6387ff"/><stop offset=".48" stop-color="#5940d4"/><stop offset="1" stop-color="#231075"/>
+    </linearGradient>
+    <linearGradient id="ice42" x1="117" y1="24" x2="59" y2="105" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#c5ffff"/><stop offset=".47" stop-color="#63eeff"/><stop offset="1" stop-color="#38b5f7"/>
+    </linearGradient>
+    <linearGradient id="shade42" x1="40" y1="40" x2="71" y2="106" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffffff"/><stop offset="1" stop-color="#b2cfff"/>
+    </linearGradient>
+  </defs>
+  <rect x="3" y="3" width="122" height="122" rx="31" fill="url(#sky42)"/>
+  <path d="M5 65V36C5 18 18 5 36 5H92Q105 5 114 15C85 8 49 22 5 65" fill="#fff" opacity=".09"/>
+  <path fill="url(#shade42)" d="M13 29C27 34 50 36 58 51L78 86 64 108 34 56C25 53 18 44 13 29Z"/>
+  <path fill="#fbffff" d="M13 29C27 34 50 36 58 51L69 70C52 55 25 62 13 29Z"/>
+  <path fill="url(#ice42)" d="M115 25C101 34 85 33 77 48L51 86 64 108 88 70C100 68 106 59 108 54L94 56C106 49 113 38 115 25Z"/>
+  <path fill="#fff" d="M115 25C101 34 85 33 77 48L51 86 57 96 79 61C84 53 103 53 115 25Z"/>
+  <path fill="#fff" d="M64 13C66 22 69 25 77 27C69 29 66 32 64 41C62 32 59 29 51 27C59 25 62 22 64 13Z"/>
+</svg>
+    <div><b>Valkyrie</b><span>双屏工作台 <i>4.4</i></span></div>
+  </header>
+  <nav id="nav" aria-label="工作区"></nav>
+  <section id="dock">
+    <div id="dock-devices"></div>
+    <div id="dock-stats"></div>
+    <div class="row">
+      <button class="ghost grow" data-act="dim" id="dim" title="双屏夜间调暗，再次点击恢复原亮度"></button>
+      <button class="ghost icon desktop-only" data-act="quit" aria-label="退出并释放双屏" title="退出并释放双屏" data-icon="power"></button>
+    </div>
+  </section>
+</aside>
+<button id="nav-scrim" type="button" aria-label="收起导航" data-act="nav-toggle"></button>
+<main id="main">
+  <header class="bar">
+    <div class="row"><button data-act="nav-toggle" data-icon="menu" class="ghost icon nav-toggle" aria-label="切换导航"></button><h1 id="title">主题中心</h1>
+    <button id="connection" class="pill" data-act="nav" data-id="devices" title="查看设备与接管状态">连接中</button></div>
+    <div class="bar-tools row">
+      <div class="row" id="collection-tools">
+        <label class="searchbox"><span data-icon="search"></span><input type="search" placeholder="搜索主题" aria-label="搜索主题" id="theme-query" maxlength="60" autocomplete="off"><kbd>Ctrl K</kbd></label>
+        <button data-act="import-scene" class="tool-btn" aria-label="导入主题" title="导入主题到我的场景"><span data-icon="import"></span><span class="tool-label">导入主题</span></button>
+      </div>
+    <div class="row" id="top-actions" hidden>
+      <button id="fold" data-act="fold" class="ghost"></button>
+      <button data-act="save" class="primary" id="save-scene"><span data-icon="plus"></span>保存当前场景</button>
+    </div>
+      <button id="skin-button" data-act="th-appearance" class="tool-btn" aria-label="界面外观" title="工作台外观"><span data-icon="palette"></span><span class="skin-label">界面外观</span></button>
+    </div>
+  </header>
+  <div id="alert" role="status" hidden></div>
+  <section id="stage" aria-label="实时双屏预览" hidden></section>
+  <div id="section" tabindex="-1">
+    <section class="pane" id="collection" aria-labelledby="title">
+      <section id="feature" aria-label="精选推荐"></section>
+      <div class="library-tools">
+        <div id="topic-list" role="group" aria-label="主题分类"></div>
+        <div id="theme-actions" class="row">
+          <button class="only-liked" data-act="th-filter-liked" aria-pressed="false"><span data-icon="heart"></span>我的收藏</button>
+          <span class="sort-theme"><span data-icon="order"></span>
+            <select id="theme-order" aria-label="主题排序"><option value="default">推荐排序</option><option value="name">按名称</option><option value="liked">收藏优先</option></select>
+          </span>
+        </div>
+      </div>
+      <div id="collection-grid"></div>
+      <div id="collect-status" class="sr-only" role="status"></div>
+    </section>
+    <section class="pane" id="scenes" hidden></section>
+    <section class="pane" id="themes" hidden></section>
+    <section class="pane" id="layout" hidden></section>
+    <section class="pane" id="modes" hidden></section>
+    <section class="pane" id="player" hidden></section>
+    <section class="pane" id="monitor" hidden></section>
+    <section class="pane" id="deck" hidden></section>
+    <section class="pane" id="rules" hidden></section>
+    <section class="pane" id="devices" hidden></section>
+  </div>
+</main>
+<main class="finished" id="finished" hidden><h1>已退出工作台</h1><p>可以关闭这个标签页了。</p></main>
+<dialog id="theme-preview" aria-labelledby="try-title" class="showcase-dialog">
+  <header class="spread"><div class="row"><h2 id="try-title"></h2><span id="try-fav"></span></div>
+    <div class="row"><button id="try-prev" class="icon ghost" aria-label="上一个主题" title="上一个主题" data-act="th-prev" data-icon="left"></button>
+    <button id="try-next" class="icon ghost" aria-label="下一个主题" title="下一个主题" data-act="th-next" data-icon="right"></button>
+    <button class="icon ghost close-x" aria-label="关闭主题预览" data-act="th-close" data-icon="close" autofocus></button></div>
+  </header>
+  <p id="try-desc"></p>
+  <div class="try-pair">
+    <div class="try-side"><div class="try-display try-long"><img alt="VK03 主题预览" id="try-vk03"></div><div class="try-caption"><b>VK03</b>机箱触控屏<span>960 × 360</span></div></div>
+    <div class="try-side"><div class="try-display try-small"><img alt="B360 主题预览" id="try-b360"></div><div class="try-caption"><b>B360</b>水冷屏<span>320 × 240</span></div></div>
+    <div id="try-notice" role="status">正在生成双屏预览</div>
+  </div>
+  <div class="try-options spread wrap"><div class="row wrap"><span>应用范围</span><div id="try-target" class="segments" role="group" aria-label="应用范围"></div></div>
+    <button id="try-motion" class="ghost" data-act="th-motion"></button>
+  </div>
+  <p id="try-state" role="status"></p>
+  <footer class="spread wrap">
+    <div class="row wrap"><button type="button" id="try-edit-paper" data-act="th-paper" class="accent" hidden>编辑内容</button>
+    <button data-act="th-design" class="ghost"><span data-icon="layout"></span>编辑布局</button></div>
+    <div class="row"><button data-act="th-save"><span data-icon="plus"></span>存为场景</button>
+    <button data-act="th-commit" id="try-commit" class="primary">应用双屏</button></div>
+  </footer>
+</dialog>
+<dialog id="skin-dialog" aria-labelledby="skin-title" class="showcase-dialog">
+  <header class="spread"><h2 id="skin-title">界面外观</h2>
+    <button class="icon ghost close-x" aria-label="关闭外观设置" data-act="th-reset-skin" data-icon="close" autofocus></button>
+  </header>
+  <p>点选配色预览工作台，屏幕画面保持不变。</p>
+  <div id="skin-swatches" role="group" aria-label="配色方案"></div>
+  <p role="alert" id="skin-error" hidden></p>
+  <footer class="spread"><button data-act="th-default-skin" class="ghost">恢复默认</button><div class="row"><button data-act="th-reset-skin">取消</button><button id="skin-apply" class="primary" data-act="th-apply-skin">保存外观</button></div></footer>
+</dialog>
+<div id="undo-theme" hidden><span role="status" id="undo-copy"></span><button data-act="th-undo">撤销</button></div>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<dialog id="modal" aria-labelledby="dialog-title"><form id="dialog-form">
+  <div class="spread"><h2 id="dialog-title"></h2><button type="button" class="ghost icon" data-act="cancel" aria-label="取消" data-icon="close"></button></div>
+  <div id="dialog-body" class="stack"></div><div id="dialog-error" role="alert" hidden></div>
+  <div id="dialog-actions" class="row right"><button type="button" data-act="cancel">取消</button><button type="submit" class="primary" id="dialog-submit">保存</button></div>
+</form></dialog>
+<input id="wp-file" type="file" hidden accept=".jpg,.jpeg,.png,.bmp,.webp,.gif">
+<input id="media-file" type="file" hidden multiple accept=".mp4,.mkv,.webm,.mov,.avi,.gif,.webp,.png,.jpg,.jpeg,.bmp">
+<input id="lrc-file" type="file" hidden accept=".lrc,.txt">
+<input id="scene-file" type="file" hidden accept=".json,.vds">
+<noscript>需要启用 JavaScript 才能运行控制台。</noscript>
+</body></html>

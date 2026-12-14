@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
+  <defs>
+    <linearGradient id="sky42" x1="20" y1="3" x2="105" y2="129" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6387ff"/><stop offset=".48" stop-color="#5940d4"/><stop offset="1" stop-color="#231075"/>
+    </linearGradient>
+    <linearGradient id="ice42" x1="117" y1="24" x2="59" y2="105" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#c5ffff"/><stop offset=".47" stop-color="#63eeff"/><stop offset="1" stop-color="#38b5f7"/>
+    </linearGradient>
+    <linearGradient id="shade42" x1="40" y1="40" x2="71" y2="106" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffffff"/><stop offset="1" stop-color="#b2cfff"/>
+    </linearGradient>
+  </defs>
+  <rect x="3" y="3" width="122" height="122" rx="31" fill="url(#sky42)"/>
+  <path d="M5 65V36C5 18 18 5 36 5H92Q105 5 114 15C85 8 49 22 5 65" fill="#fff" opacity=".09"/>
+  <path fill="url(#shade42)" d="M13 29C27 34 50 36 58 51L78 86 64 108 34 56C25 53 18 44 13 29Z"/>
+  <path fill="#fbffff" d="M13 29C27 34 50 36 58 51L69 70C52 55 25 62 13 29Z"/>
+  <path fill="url(#ice42)" d="M115 25C101 34 85 33 77 48L51 86 64 108 88 70C100 68 106 59 108 54L94 56C106 49 113 38 115 25Z"/>
+  <path fill="#fff" d="M115 25C101 34 85 33 77 48L51 86 57 96 79 61C84 53 103 53 115 25Z"/>
+  <path fill="#fff" d="M64 13C66 22 69 25 77 27C69 29 66 32 64 41C62 32 59 29 51 27C59 25 62 22 64 13Z"/>
+</svg>

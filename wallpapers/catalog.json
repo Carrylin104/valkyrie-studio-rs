@@ -1,0 +1,209 @@
+[
+  {
+    "id": "paper_water",
+    "name": "喝水打卡",
+    "tag": "实用壁纸",
+    "particle": "none",
+    "accent": "#18b9e1",
+    "vk03_file": "",
+    "b360_file": ""
+  },
+  {
+    "id": "paper_timer",
+    "name": "快捷计时",
+    "tag": "实用壁纸",
+    "particle": "none",
+    "accent": "#ffad65",
+    "vk03_file": "",
+    "b360_file": ""
+  },
+  {
+    "id": "paper_tasks",
+    "name": "三件事",
+    "tag": "实用壁纸",
+    "particle": "none",
+    "accent": "#087766",
+    "vk03_file": "",
+    "b360_file": ""
+  },
+  {
+    "id": "paper_days",
+    "name": "重要日",
+    "tag": "实用壁纸",
+    "particle": "none",
+    "accent": "#f49a66",
+    "vk03_file": "",
+    "b360_file": ""
+  },
+  {
+    "id": "paper_shift",
+    "name": "下班时刻",
+    "tag": "实用壁纸",
+    "particle": "none",
+    "accent": "#24908c",
+    "vk03_file": "",
+    "b360_file": ""
+  },
+  {
+    "id": "paper_year",
+    "name": "一年有几天",
+    "tag": "实用壁纸",
+    "particle": "none",
+    "accent": "#436cdf",
+    "vk03_file": "",
+    "b360_file": ""
+  },
+  {
+    "id": "rain_study",
+    "name": "雨夜自习室 · 窗边小憩",
+    "tag": "温暖插画",
+    "particle": "drizzle",
+    "accent": "#ffcd8e",
+    "vk03_file": "rain_study.png",
+    "b360_file": "rain_study.png"
+  },
+  {
+    "id": "jade_peaks",
+    "name": "青山月历 · 山水画卷",
+    "tag": "水墨国风",
+    "particle": "mist",
+    "accent": "#a8f8e1",
+    "vk03_file": "jade_peaks.png",
+    "b360_file": "jade_peaks.png"
+  },
+  {
+    "id": "blue_line",
+    "name": "海岸速递 · 夏日列车",
+    "tag": "夏日旅途",
+    "particle": "sparks",
+    "accent": "#87eaff",
+    "vk03_file": "blue_line.png",
+    "b360_file": "blue_line.png"
+  },
+  {
+    "id": "summit_glow",
+    "name": "雪峰工作站 · 日照金山",
+    "tag": "自然风光",
+    "particle": "snow",
+    "accent": "#ffe3c8",
+    "vk03_file": "summit_glow.png",
+    "b360_file": "summit_glow.png"
+  },
+  {
+    "id": "cyber_neon",
+    "name": "霓虹都市 · 赛博雨夜",
+    "tag": "赛博朋克",
+    "particle": "rain",
+    "accent": "#00e5ff",
+    "vk03_file": "cyber_neon_vk03.jpg",
+    "b360_file": "cyber_neon_b360.jpg"
+  },
+  {
+    "id": "cloud_whale",
+    "name": "云海鲸歌 · 月夜星海",
+    "tag": "幻想星空",
+    "particle": "stars",
+    "accent": "#8dcaff",
+    "vk03_file": "cloud_whale.png",
+    "b360_file": "cloud_whale.png"
+  },
+  {
+    "id": "edgerunners_night",
+    "name": "边缘行者 · 霓虹夜色",
+    "tag": "赛博动漫",
+    "particle": "rain",
+    "accent": "#38bdf8",
+    "vk03_file": "edgerunners_night_vk03.jpg",
+    "b360_file": "edgerunners_night_b360.jpg"
+  },
+  {
+    "id": "biolum_shore",
+    "name": "蓝眼泪 · 荧光星海",
+    "tag": "星海治愈",
+    "particle": "stars",
+    "accent": "#38bdf8",
+    "vk03_file": "biolum_shore_vk03.jpg",
+    "b360_file": "biolum_shore_b360.jpg"
+  },
+  {
+    "id": "twilight_harbor",
+    "name": "暮色海湾 · 动漫晚霞",
+    "tag": "二次元风",
+    "particle": "sakura",
+    "accent": "#f59e0b",
+    "vk03_file": "twilight_harbor_vk03.jpg",
+    "b360_file": "twilight_harbor_b360.jpg"
+  },
+  {
+    "id": "aurora_camp",
+    "name": "极光露营 · 冰川湖畔",
+    "tag": "极光夜景",
+    "particle": "aurora",
+    "accent": "#10b981",
+    "vk03_file": "aurora_camp_vk03.jpg",
+    "b360_file": "aurora_camp_b360.jpg"
+  },
+  {
+    "id": "crimson_torii",
+    "name": "红樱鸟居 · 雾林武士",
+    "tag": "国风和风",
+    "particle": "sakura",
+    "accent": "#f43f5e",
+    "vk03_file": "crimson_torii_vk03.jpg",
+    "b360_file": "crimson_torii_b360.jpg"
+  },
+  {
+    "id": "sakura_shrine",
+    "name": "樱花神社 · 浮世绘物语",
+    "tag": "高赞精选",
+    "particle": "sakura",
+    "accent": "#f472b6",
+    "vk03_file": "sakura_shrine_vk03.jpg",
+    "b360_file": "sakura_shrine_b360.jpg"
+  },
+  {
+    "id": "wormhole_cosmos",
+    "name": "虫洞视界 · 星际穿越",
+    "tag": "深空宇宙",
+    "particle": "stars",
+    "accent": "#60a5fa",
+    "vk03_file": "wormhole_cosmos_vk03.jpg",
+    "b360_file": "wormhole_cosmos_b360.jpg"
+  },
+  {
+    "id": "synthwave_road",
+    "name": "霓虹公路 · 复古跑车",
+    "tag": "蒸汽波风",
+    "particle": "sparks",
+    "accent": "#ec4899",
+    "vk03_file": "synthwave_road_vk03.jpg",
+    "b360_file": "synthwave_road_b360.jpg"
+  },
+  {
+    "id": "cyber_alley",
+    "name": "赛博巷弄 · 雨夜流光",
+    "tag": "暗黑赛博",
+    "particle": "rain",
+    "accent": "#fb7185",
+    "vk03_file": "cyber_alley_vk03.jpg",
+    "b360_file": "cyber_alley_b360.jpg"
+  },
+  {
+    "id": "pixel_cybercity",
+    "name": "赛博像素城 · 霓虹机站",
+    "tag": "像素艺术",
+    "particle": "sparks",
+    "accent": "#38bdf8",
+    "vk03_file": "pixel_cybercity_vk03.jpg",
+    "b360_file": "pixel_cybercity_b360.jpg"
+  },
+  {
+    "id": "autumn_camp",
+    "name": "秋枫露营 · 治愈暖光",
+    "tag": "暖光治愈",
+    "particle": "sparks",
+    "accent": "#f97316",
+    "vk03_file": "autumn_camp_vk03.jpg",
+    "b360_file": "autumn_camp_b360.jpg"
+  }
+]

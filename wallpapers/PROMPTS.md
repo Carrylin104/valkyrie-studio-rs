@@ -1,0 +1,19 @@
+# Valkyrie Studio 4.2 新增壁纸
+
+使用内置 imagegen 生成，以下为原图路径及完整提示词。应用主图标由 assets/wing.svg 矢量绘制。
+
+## wallpapers/jade_peaks.png
+
+Exquisite minimalist contemporary Chinese ink landscape on ivory silk. Floating banks of soft pale jade mist and deep malachite karst mountains fading in aerial perspective. An elegant very small dark wooden sailboat slightly right of center at 60% width drifts on perfectly still emerald water, clean cinnabar sun, two tiny cranes, lone pine tree entering from far right. Dark green shadowed water and brushy outcrop at the far left under airy mist. Poetic, restrained, museum-quality richly textured gouache and watercolor with gold contours catching morning light. No calligraphy, no seals. Make a single exceptionally wide 8:3 horizontal desktop wallpaper, edge-to-edge art, continuous panoramic composition. All key subjects in the middle 45% of the picture vertically, center crop also works alone as a 4:3 image. No borders, no typography, no watermarks, no UI, no collage, no diptych.
+
+## wallpapers/summit_glow.png
+
+An extraordinary intimate telephoto Alpine landscape photograph in the first minute of sunrise. One instantly recognizable sharply triangular snowy pyramidal peak whose summit is at 61% width, 28% height, with a thin streak of white wind-blown snow at the top. The sunlit side glows peach amber with brilliant frost detail against muted powder blue sky. Cool smoky cobalt shadows layer into dark pine forest silhouettes below. Wide empty shadowed valley filling left third. Film grain, crisp bold forms, peaceful, premium natural photography. No houses. Make a single exceptionally wide 8:3 horizontal desktop wallpaper, edge-to-edge art, continuous panoramic composition. All key subjects in the middle 45% of the picture vertically, center crop also works alone as a 4:3 image. No borders, no typography, no watermarks, no UI, no collage, no diptych.
+
+## wallpapers/rain_study.png
+
+A warm, cozy desk at night during rain, richly hand-painted cinematic anime background, soft tactile textures, original scene. Looking from inside a dim room at a large rain-streaked window and a blurred deep petrol blue city in gentle bokeh. A small curled up ginger cat asleep on an open book just right of center at 60% width, lit by golden light from a vintage brass desk lamp to its right. A ceramic tea mug, a few plant leaves right edge, low warm bounce light. Left third mostly in quiet indigo shadow. The kitten is at middle height and clearly readable at tiny sizes. No humans, no text on pages. Make a single exceptionally wide 8:3 horizontal desktop wallpaper, edge-to-edge art, continuous panoramic composition. All key subjects in the middle 45% of the picture vertically, center crop also works alone as a 4:3 image. No borders, no typography, no watermarks, no UI, no collage, no diptych.
+
+## wallpapers/blue_line.png
+
+Vivid sunlit summer coast in a 1990s Japanese travel gouache poster style. A beautiful turquoise ocean with sparkling ripples, huge white cumulus clouds against pure cerulean summer sky, a small orange and cream local train curving along elevated coastal tracks from the right with its cab near 60% width, traveling towards the left, tiny white sail far in the distance. Framed by subtle dark teal foliage on the extreme right. Keep the left third uncluttered with blue ocean shadow, atmospheric distant islands. Striking clean graphic shapes, hand-painted detail, nostalgic exuberance. No lettering or logos on train. Make a single exceptionally wide 8:3 horizontal desktop wallpaper, edge-to-edge art, continuous panoramic composition. All key subjects in the middle 45% of the picture vertically, center crop also works alone as a 4:3 image. No borders, no typography, no watermarks, no UI, no collage, no diptych.
