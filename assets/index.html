@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>Valkyrie Studio 4.4 · 双屏工作台</title>
+<title>Valkyrie Studio 4.4.3 · 双屏工作台</title>
 <link rel="stylesheet" href="/studio.css">
 <link rel="stylesheet" href="/showcase.css">
 <script defer src="/studio.js"></script>
@@ -14,27 +14,11 @@
 <body>
 <aside id="rail">
   <header class="brand">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" aria-hidden="true" width="40" height="40" fill="none">
-  <defs>
-    <linearGradient id="sky42" x1="20" y1="3" x2="105" y2="129" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#6387ff"/><stop offset=".48" stop-color="#5940d4"/><stop offset="1" stop-color="#231075"/>
-    </linearGradient>
-    <linearGradient id="ice42" x1="117" y1="24" x2="59" y2="105" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#c5ffff"/><stop offset=".47" stop-color="#63eeff"/><stop offset="1" stop-color="#38b5f7"/>
-    </linearGradient>
-    <linearGradient id="shade42" x1="40" y1="40" x2="71" y2="106" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#ffffff"/><stop offset="1" stop-color="#b2cfff"/>
-    </linearGradient>
-  </defs>
-  <rect x="3" y="3" width="122" height="122" rx="31" fill="url(#sky42)"/>
-  <path d="M5 65V36C5 18 18 5 36 5H92Q105 5 114 15C85 8 49 22 5 65" fill="#fff" opacity=".09"/>
-  <path fill="url(#shade42)" d="M13 29C27 34 50 36 58 51L78 86 64 108 34 56C25 53 18 44 13 29Z"/>
-  <path fill="#fbffff" d="M13 29C27 34 50 36 58 51L69 70C52 55 25 62 13 29Z"/>
-  <path fill="url(#ice42)" d="M115 25C101 34 85 33 77 48L51 86 64 108 88 70C100 68 106 59 108 54L94 56C106 49 113 38 115 25Z"/>
-  <path fill="#fff" d="M115 25C101 34 85 33 77 48L51 86 57 96 79 61C84 53 103 53 115 25Z"/>
-  <path fill="#fff" d="M64 13C66 22 69 25 77 27C69 29 66 32 64 41C62 32 59 29 51 27C59 25 62 22 64 13Z"/>
-</svg>
-    <div><b>Valkyrie</b><span>双屏工作台 <i>4.4</i></span></div>
+    <svg viewBox="0 0 40 40" width="36" height="36" fill="none" aria-hidden="true">
+      <path fill="currentColor" d="M1 6h9l12 21-4 7zM14 6h7l5 9-4 7z"/>
+      <path fill="#ce6d34" d="M30 6h9L23 34h-4.8l-2-3.7z"/>
+    </svg>
+    <div><b>Valkyrie</b><span>双屏工作台 <i>4.4.3</i></span></div>
   </header>
   <nav id="nav" aria-label="工作区"></nav>
   <section id="dock">
@@ -67,7 +51,17 @@
   <section id="stage" aria-label="实时双屏预览" hidden></section>
   <div id="section" tabindex="-1">
     <section class="pane" id="collection" aria-labelledby="title">
-      <section id="feature" aria-label="精选推荐"></section>
+      <section id="displays" aria-label="当前双屏预览">
+        <button type="button" data-act="nav" data-id="layout" title="打开布局设计">
+          <span><b>VK03</b><span id="current-vk03"></span><span data-icon="right"></span></span>
+          <img id="home-vk03" alt="机箱屏预览" width="960" height="360">
+        </button>
+        <button type="button" data-act="nav" data-id="cooler" title="打开 B360 专区">
+          <span><b>B360</b><span id="current-b360"></span><span data-icon="right"></span></span>
+          <img id="home-b360" alt="水冷屏预览" width="320" height="240">
+        </button>
+      </section>
+      <section id="feature" aria-label="推荐主题"></section>
       <div class="library-tools">
         <div id="topic-list" role="group" aria-label="主题分类"></div>
         <div id="theme-actions" class="row">
@@ -81,6 +75,7 @@
       <div id="collect-status" class="sr-only" role="status"></div>
     </section>
     <section class="pane" id="scenes" hidden></section>
+    <section class="pane" id="cooler" hidden></section>
     <section class="pane" id="themes" hidden></section>
     <section class="pane" id="layout" hidden></section>
     <section class="pane" id="modes" hidden></section>

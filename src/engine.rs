@@ -1,14 +1,14 @@
 //! Central DualScreenEngine coordinating VK03 (960x360) + B360 (320x240) rendering,
 //! USB MS9132 streaming, touch events, media playback, wallpapers, and Myth.Cool coexistence.
 
-use crate::renderers::{layout::Layout, panorama};
+use crate::renderers::{b360, layout::Layout, panorama};
 use crate::scenes::Director;
 use std::collections::HashMap;
 use std::fs;
 use std::io::Cursor;
 use std::path::Path;
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
-use std::sync::{Arc, Mutex};
+use std::sync::{Arc, Mutex, OnceLock, Weak};
 use std::thread;
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
@@ -239,6 +239,31 @@ fn encode_jpeg(img: &RgbImage, brightness: f32, quality: u8) -> Bytes {
     Bytes::from(out.into_inner())
 }
 
+impl HardwareStatus {
+    fn disconnect(&mut self, role: &str) {
+        if role == "vk03" {
+            self.vk03_connected = false;
+            self.vk03_fps_actual = 0.0;
+            self.vk03_sn.clear();
+        } else {
+            self.b360_connected = false;
+            self.b360_fps_actual = 0.0;
+            self.b360_sn.clear();
+        }
+        self.update_message();
+    }
+
+    fn update_message(&mut self) {
+        self.message = match (self.vk03_connected, self.b360_connected) {
+            (true, true) => "双屏已就绪 · VK03 (960×360) + B360 (320×240) Rust 原生同步推流中",
+            (true, false) => "VK03 在线，等待 B360 连接",
+            (false, true) => "B360 在线，等待 VK03 连接",
+            (false, false) => "等待屏幕连接，请检查 USB 线或驱动",
+        }
+        .into();
+    }
+}
+
 pub struct DualScreenEngine {
     start_instant: Instant,
     running: Arc<AtomicBool>,
@@ -249,6 +274,9 @@ pub struct DualScreenEngine {
     pub director: Mutex<Director>,
     save_error: Mutex<String>,
     config_revision: AtomicU64,
+    render_threads: [OnceLock<thread::Thread>; 2],
+    supervisor: OnceLock<thread::Thread>,
+    static_reuses: AtomicU64,
     pub render_count: AtomicU64,
     pub preview_count: AtomicU64,
     gesture: Mutex<Option<(f32, f32, f32, f32, f64)>>,
@@ -300,7 +328,9 @@ impl DualScreenEngine {
         let wallpaper_renderer = LiveWallpaperRenderer::new();
         let wp_list = wallpaper_renderer.list_wallpapers();
         if let Some(first) = wp_list.first() {
-            if !wp_list.iter().any(|w| w.id == cfg.vk03_wallpaper) {
+            if b360::owns(&cfg.vk03_wallpaper)
+                || !wp_list.iter().any(|w| w.id == cfg.vk03_wallpaper)
+            {
                 cfg.vk03_wallpaper = first.id.clone();
             }
             if !wp_list.iter().any(|w| w.id == cfg.b360_wallpaper) {
@@ -328,6 +358,9 @@ impl DualScreenEngine {
             director: Mutex::new(Director::load()),
             save_error: Mutex::new(error),
             config_revision: AtomicU64::new(1),
+            render_threads: Default::default(),
+            supervisor: OnceLock::new(),
+            static_reuses: AtomicU64::new(0),
             render_count: AtomicU64::new(0),
             preview_count: AtomicU64::new(0),
             gesture: Mutex::new(None),
@@ -467,8 +500,26 @@ impl DualScreenEngine {
             .spawn(move || me_b.screen_loop("b360"));
     }
 
+    fn wake_screen(&self, role: &str) {
+        if let Some(worker) = self.render_threads[usize::from(role == "b360")].get() {
+            worker.unpark();
+        }
+    }
+    fn invalidate_frames(&self) {
+        self.config_revision.fetch_add(1, Ordering::Release);
+        self.wake_screen("vk03");
+        self.wake_screen("b360");
+    }
+    fn wake_supervisor(&self) {
+        if let Some(worker) = self.supervisor.get() {
+            worker.unpark();
+        }
+    }
+
     pub fn stop(&self) {
         self.running.store(false, Ordering::SeqCst);
+        self.wake_supervisor();
+        self.invalidate_frames();
         self.video_vk03.stop();
         self.video_b360.stop();
         self.touch.stop();
@@ -478,20 +529,21 @@ impl DualScreenEngine {
     }
 
     pub fn release_hardware(&self) {
-        self.calibration.lock().unwrap().cancel();
-        self.touch.stop();
-        let old: Vec<Arc<ValkyriePanel>> = {
-            let mut map = self.panels.lock().unwrap();
-            map.drain().map(|(_, p)| p).collect()
+        let old: Vec<_> = {
+            let mut panels = self.panels.lock().unwrap();
+            self.calibration.lock().unwrap().cancel();
+            self.touch.stop();
+            let mut st = self.hw_status.lock().unwrap();
+            st.disconnect("vk03");
+            st.disconnect("b360");
+            st.last_error.clear();
+            panels.drain().map(|(_, p)| p).collect()
         };
         for p in old {
             p.close();
         }
-        let mut st = self.hw_status.lock().unwrap();
-        st.vk03_connected = false;
-        st.b360_connected = false;
-        st.vk03_fps_actual = 0.0;
-        st.b360_fps_actual = 0.0;
+        self.wake_screen("vk03");
+        self.wake_screen("b360");
     }
 
     pub fn switch_to_mythcool(&self) -> Value {
@@ -555,7 +607,7 @@ impl DualScreenEngine {
             }
             cfg.clone()
         };
-        self.config_revision.fetch_add(1, Ordering::Relaxed);
+        self.invalidate_frames();
         self.save_config();
         json!({"ok":true,"brightness":cfg.vk03_brightness,"config":cfg})
     }
@@ -580,11 +632,12 @@ impl DualScreenEngine {
             let out = d.edit(p, &cfg, &self.wallpaper_renderer)?;
             if p["op"] == "import" {
                 self.wallpaper_renderer.reload_catalog();
+                self.invalidate_frames();
             }
             if matches!(p["op"].as_str(), Some("save" | "replace")) && d.active.is_none() {
                 self.config.lock().unwrap().selected_scene =
                     out["id"].as_str().unwrap_or("").into();
-                self.config_revision.fetch_add(1, Ordering::Relaxed);
+                self.invalidate_frames();
                 self.save_config();
             }
             out
@@ -736,7 +789,9 @@ impl DualScreenEngine {
                     }
                 }
                 if let Some(v) = obj.get("vk03_wallpaper").and_then(|x| x.as_str()) {
-                    cfg.vk03_wallpaper = v.into();
+                    if !b360::owns(v) {
+                        cfg.vk03_wallpaper = v.into();
+                    }
                 }
                 if let Some(v) = obj.get("b360_wallpaper").and_then(|x| x.as_str()) {
                     cfg.b360_wallpaper = v.into();
@@ -903,12 +958,15 @@ impl DualScreenEngine {
             cfg.clone()
         };
 
-        self.config_revision.fetch_add(1, Ordering::Relaxed);
+        self.invalidate_frames();
         if persist {
             self.save_config();
         }
         if need_rebind {
             self.release_hardware();
+        }
+        if need_rebind || patch.get("hardware_enabled").is_some() {
+            self.wake_supervisor();
         }
         self.sync_video(&cfg_copy, restart_vk, restart_b);
         cfg_copy
@@ -1032,6 +1090,9 @@ impl DualScreenEngine {
         if !matches!(target, "vk03" | "b360" | "both") {
             return json!({"ok":false,"detail":"未知屏幕"});
         }
+        if b360::owns(wp_id) && target != "b360" {
+            return json!({"ok":false,"detail":"此款仅适合 B360 水冷屏"});
+        }
         let roles: Vec<&str> = if target == "both" {
             vec!["vk03", "b360"]
         } else {
@@ -1039,9 +1100,6 @@ impl DualScreenEngine {
         };
         let mut map = serde_json::Map::new();
         for role in roles {
-            if role != "vk03" && role != "b360" {
-                continue;
-            }
             map.insert(format!("{role}_mode"), json!("wallpaper"));
             map.insert(format!("{role}_wallpaper"), json!(wp_id));
             if let Some(f) = fx {
@@ -1059,13 +1117,23 @@ impl DualScreenEngine {
 
     pub fn cycle_wallpaper(&self, target: &str) -> String {
         let mut items = self.wallpaper_renderer.list_wallpapers();
+        if target != "b360" {
+            items.retain(|item| !b360::owns(&item.id));
+        }
         let order = self.director.lock().unwrap().book.gallery_order.clone();
         let position: HashMap<_, _> = order.into_iter().enumerate().map(|(i, k)| (k, i)).collect();
         items.sort_by_key(|item| position.get(&item.id).copied().unwrap_or(usize::MAX));
         if items.is_empty() {
             return String::new();
         }
-        let cur = self.config.lock().unwrap().vk03_wallpaper.clone();
+        let cur = {
+            let cfg = self.config.lock().unwrap();
+            if target == "b360" {
+                cfg.b360_wallpaper.clone()
+            } else {
+                cfg.vk03_wallpaper.clone()
+            }
+        };
         let nxt = match items.iter().position(|x| x.id == cur) {
             Some(i) => items[(i + 1) % items.len()].id.clone(),
             None => items[0].id.clone(),
@@ -1108,6 +1176,7 @@ impl DualScreenEngine {
         }
         drop(file);
         self.wallpaper_renderer.reload_catalog();
+        self.invalidate_frames();
         let stem = dest
             .file_stem()
             .and_then(|s| s.to_str())
@@ -1210,13 +1279,13 @@ impl DualScreenEngine {
             }
             _ => return json!({"ok":false,"detail":"未知操作"}),
         }
-        self.config_revision.fetch_add(1, Ordering::Relaxed);
+        self.invalidate_frames();
         cal.status()
     }
 
     fn handle_touch(&self, mut ev: TouchEvent) {
         if self.calibration.lock().unwrap().receive(&ev) {
-            self.config_revision.fetch_add(1, Ordering::Relaxed);
+            self.invalidate_frames();
             return;
         }
         if ev.kind != "tap" && ev.kind != "synthetic" {
@@ -1401,6 +1470,8 @@ impl DualScreenEngine {
     }
 
     fn hardware_supervisor(&self) {
+        let _ = self.supervisor.set(thread::current());
+        let mut last_scan = None::<Instant>;
         while self.running.load(Ordering::SeqCst) {
             let mc_running = is_mythcool_running();
             let (hw_enabled, swap) = {
@@ -1410,9 +1481,11 @@ impl DualScreenEngine {
             self.hw_status.lock().unwrap().mythcool_running = mc_running;
 
             if !hw_enabled {
-                self.release_hardware();
+                if !self.panels.lock().unwrap().is_empty() {
+                    self.release_hardware();
+                }
                 self.hw_status.lock().unwrap().message = "硬件推流已暂停（仅预览模式）".into();
-                thread::sleep(Duration::from_millis(1500));
+                thread::park_timeout(Duration::from_secs(2));
                 continue;
             }
 
@@ -1422,23 +1495,37 @@ impl DualScreenEngine {
                 }
                 self.hw_status.lock().unwrap().message =
                     "检测到 Myth.Cool 正在占用屏幕 — 退出 Myth.Cool 后 2 秒内自动点亮双屏".into();
-                thread::sleep(Duration::from_secs(2));
+                thread::park_timeout(Duration::from_secs(2));
                 continue;
             }
 
-            let have_both = {
+            let active = {
                 let p = self.panels.lock().unwrap();
-                p.contains_key("vk03") && p.contains_key("b360")
+                if p.len() == 2 {
+                    None
+                } else {
+                    Some(
+                        p.values()
+                            .map(|panel| panel.info.clone())
+                            .collect::<Vec<_>>(),
+                    )
+                }
             };
-
-            if !have_both {
-                match discover_panels(true, swap) {
+            if let Some(active) = active {
+                // Bound rescans if a flaky port repeatedly drops the first write.
+                if let Some(delay) =
+                    last_scan.and_then(|t| Duration::from_millis(500).checked_sub(t.elapsed()))
+                {
+                    thread::park_timeout(delay);
+                    continue;
+                }
+                last_scan = Some(Instant::now());
+                match discover_panels(&active, swap) {
                     Err(e) => {
                         self.hw_status.lock().unwrap().last_error = e;
                     }
                     Ok(discovered) if discovered.is_empty() => {
-                        self.hw_status.lock().unwrap().message =
-                            "未检测到 MS9132 屏幕（检查 USB 线或驱动）".into();
+                        self.hw_status.lock().unwrap().update_message();
                     }
                     Ok(discovered) => {
                         for info in discovered {
@@ -1446,14 +1533,7 @@ impl DualScreenEngine {
                             if role != "vk03" && role != "b360" {
                                 continue;
                             }
-                            let already = self
-                                .panels
-                                .lock()
-                                .unwrap()
-                                .get(&role)
-                                .map(|p| p.is_connected())
-                                .unwrap_or(false);
-                            if already {
+                            if self.panels.lock().unwrap().contains_key(&role) {
                                 continue;
                             }
 
@@ -1473,7 +1553,8 @@ impl DualScreenEngine {
                                         panel.close();
                                         continue;
                                     }
-                                    self.panels.lock().unwrap().insert(role.clone(), panel);
+                                    let mut panels = self.panels.lock().unwrap();
+                                    panels.insert(role.clone(), panel);
                                     drop(cfg);
                                     if role == "vk03" {
                                         self.touch.start();
@@ -1486,7 +1567,13 @@ impl DualScreenEngine {
                                         st.b360_connected = true;
                                         st.b360_sn = sn_label;
                                     }
-                                    st.last_error.clear();
+                                    st.update_message();
+                                    if (st.vk03_connected && st.b360_connected)
+                                        || st.last_error.starts_with(&role)
+                                    {
+                                        st.last_error.clear();
+                                    }
+                                    self.wake_screen(&role);
                                 }
                                 Err(e) => {
                                     panel.close();
@@ -1495,23 +1582,11 @@ impl DualScreenEngine {
                                 }
                             }
                         }
-
-                        let mut st = self.hw_status.lock().unwrap();
-                        if st.vk03_connected && st.b360_connected {
-                            st.message =
-                                "双屏已就绪 · VK03 (960×360) + B360 (320×240) Rust 原生同步推流中"
-                                    .into();
-                        } else if st.vk03_connected || st.b360_connected {
-                            st.message = format!(
-                                "单屏在线 ({})，等待另一块屏幕...",
-                                if st.vk03_connected { "VK03" } else { "B360" }
-                            );
-                        }
                     }
                 }
             }
 
-            thread::sleep(Duration::from_secs(2));
+            thread::park_timeout(Duration::from_secs(2));
         }
     }
 
@@ -1610,6 +1685,9 @@ impl DualScreenEngine {
                         cfg.b360_wallpaper_hud,
                     )
                 };
+                if role == "b360" && b360::meter(wp_id) {
+                    return b360::render(wp_id, &self.telemetry.snapshot());
+                }
                 let tel = if hud {
                     Some(self.telemetry.snapshot())
                 } else {
@@ -1759,7 +1837,10 @@ impl DualScreenEngine {
         let mut last_render_t = last_preview_t;
         let mut revision = 0;
         let mut had_preview = false;
-        let mut had_panel = false;
+        let _ = self.render_threads[usize::from(role == "b360")].set(thread::current());
+        let mut last_panel = Weak::<ValkyriePanel>::new();
+        let mut still: Option<RgbImage> = None;
+        let mut cached_jpeg = Bytes::new();
         let sender = if role == "vk03" {
             &self.preview_vk03_tx
         } else {
@@ -1775,25 +1856,33 @@ impl DualScreenEngine {
             let preview = sender.receiver_count() > 0;
             let connected = panel_opt.is_some();
             player.set_demand(connected || preview);
+            if !preview && had_preview {
+                sender.send_replace(Bytes::new());
+                cached_jpeg = Bytes::new();
+            }
             if !connected && !preview {
-                if had_preview || had_panel {
-                    sender.send_replace(Bytes::new());
-                }
+                still = None;
                 had_preview = false;
-                had_panel = false;
-                thread::sleep(Duration::from_millis(100));
+                last_panel = Weak::new();
+                // New viewers and newly attached devices signal us immediately.
+                thread::park_timeout(Duration::from_secs(2));
                 continue;
             }
             let loop_t0 = Instant::now();
-            let rev = self.config_revision.load(Ordering::Relaxed);
-            let changed = revision != rev || (!had_panel && connected) || (!had_preview && preview);
-            if connected && !had_panel {
+            let rev = self.config_revision.load(Ordering::Acquire);
+            let attached = panel_opt
+                .as_ref()
+                .is_some_and(|panel| last_panel.as_ptr() != Arc::as_ptr(panel));
+            let changed = revision != rev || attached || (!had_preview && preview);
+            if attached || !connected {
+                last_panel = panel_opt.as_ref().map(Arc::downgrade).unwrap_or_default();
+            }
+            if attached {
                 fps_window_t = Instant::now();
                 fps_cnt = 0;
             }
-            had_panel = connected;
             had_preview = preview;
-            let (target_fps, rotate, brightness) = {
+            let (target_fps, rotate, brightness, static_wallpaper) = {
                 let cfg = self.config.lock().unwrap();
                 let (fps, rot, br, mode, fx, layout) = if role == "vk03" {
                     (
@@ -1820,6 +1909,7 @@ impl DualScreenEngine {
                     fps.clamp(5, 30)
                 };
                 let fps = match mode.as_str() {
+                    "wallpaper" if role == "b360" && b360::meter(&cfg.b360_wallpaper) => 1,
                     "wallpaper"
                         if fx == "static"
                             || crate::renderers::desk::owns(if role == "vk03" {
@@ -1835,35 +1925,83 @@ impl DualScreenEngine {
                     "video" if player.is_still() => 1,
                     _ => cap,
                 };
-                (fps as f64, rot, br)
+                let (wallpaper, hud) = if role == "vk03" {
+                    (&cfg.vk03_wallpaper, cfg.vk03_wallpaper_hud)
+                } else {
+                    (&cfg.b360_wallpaper, cfg.b360_wallpaper_hud)
+                };
+                let reusable = mode == "wallpaper"
+                    && fx == "static"
+                    && !hud
+                    && !b360::meter(wallpaper)
+                    && !crate::renderers::desk::owns(wallpaper);
+                (fps as f64, rot, br, reusable)
             };
             let target_dur = Duration::from_secs_f64(1. / target_fps);
             if !changed && last_render_t.elapsed() < target_dur {
-                thread::sleep(
-                    target_dur
-                        .saturating_sub(last_render_t.elapsed())
-                        .min(Duration::from_millis(50)),
-                );
+                // Keep live controls responsive even for modes with external state.
+                let remaining = target_dur.saturating_sub(last_render_t.elapsed());
+                if static_wallpaper {
+                    thread::park_timeout(remaining);
+                } else {
+                    // On Windows, park_timeout rounds short waits to a coarser tick.
+                    // Preserve the high-resolution sleep used for moving content.
+                    thread::sleep(remaining.min(Duration::from_millis(50)));
+                }
                 continue;
+            }
+            // Keep the same display/stream heartbeat, but render and encode immutable
+            // wallpaper pixels only once. Never cache a calibration overlay.
+            let reusable =
+                static_wallpaper && (role != "vk03" || !self.calibration.lock().unwrap().active());
+            if revision != rev || !reusable {
+                still = None;
+                cached_jpeg = Bytes::new();
             }
             revision = rev;
             last_render_t = loop_t0;
-            let img = self.render_one(role, self.elapsed_sec());
-            self.render_count.fetch_add(1, Ordering::Relaxed);
+            let fresh;
+            let img = if let Some(existing) = still.as_ref() {
+                self.static_reuses.fetch_add(1, Ordering::Relaxed);
+                existing
+            } else {
+                fresh = self.render_one(role, self.elapsed_sec());
+                self.render_count.fetch_add(1, Ordering::Relaxed);
+                if reusable {
+                    still.insert(fresh)
+                } else {
+                    &fresh
+                }
+            };
             if preview && (changed || last_preview_t.elapsed() >= Duration::from_millis(79)) {
-                let jpg = encode_jpeg(&img, brightness, 84);
-                self.preview_count.fetch_add(1, Ordering::Relaxed);
+                let jpg = if cached_jpeg.is_empty() {
+                    let jpg = encode_jpeg(img, brightness, 84);
+                    self.preview_count.fetch_add(1, Ordering::Relaxed);
+                    if reusable {
+                        cached_jpeg = jpg.clone();
+                    }
+                    jpg
+                } else {
+                    cached_jpeg.clone()
+                };
                 sender.send_replace(jpg);
                 last_preview_t = loop_t0;
             }
             if let Some(panel) = panel_opt {
                 if panel.is_connected() {
-                    match panel.push_image(&img, rotate, brightness, 2000) {
+                    match panel.push_image(img, rotate, brightness, 2000, reusable.then_some(rev)) {
                         Ok(_) => {
                             fps_cnt += 1;
                             let win_elapsed = fps_window_t.elapsed().as_secs_f32();
                             if win_elapsed >= 1.0 {
                                 let actual = ((fps_cnt as f32 / win_elapsed) * 10.0).round() / 10.0;
+                                let panels = self.panels.lock().unwrap();
+                                if !panels
+                                    .get(role)
+                                    .is_some_and(|current| Arc::ptr_eq(current, &panel))
+                                {
+                                    continue;
+                                }
                                 let mut st = self.hw_status.lock().unwrap();
                                 if role == "vk03" {
                                     st.vk03_fps_actual = actual;
@@ -1881,20 +2019,16 @@ impl DualScreenEngine {
                                 continue;
                             }
                             panels.remove(role);
-                            drop(panels);
                             if role == "vk03" {
                                 self.calibration.lock().unwrap().cancel();
                                 self.touch.stop();
                             }
                             let mut st = self.hw_status.lock().unwrap();
-                            st.last_error = format!("{role} push err: {e}");
-                            if role == "vk03" {
-                                st.vk03_connected = false;
-                                st.vk03_fps_actual = 0.0;
-                            } else {
-                                st.b360_connected = false;
-                                st.b360_fps_actual = 0.0;
-                            }
+                            st.disconnect(role);
+                            st.last_error = format!("{role} 传输中断，正在重连：{e}");
+                            drop(st);
+                            drop(panels);
+                            self.wake_supervisor();
                         }
                     }
                 }
@@ -1930,11 +2064,13 @@ impl DualScreenEngine {
     }
 
     pub fn subscribe_preview(&self, role: &str) -> watch::Receiver<Bytes> {
-        if role == "vk03" {
+        let rx = if role == "vk03" {
             self.preview_vk03_tx.subscribe()
         } else {
             self.preview_b360_tx.subscribe()
-        }
+        };
+        self.wake_screen(role);
+        rx
     }
 
     pub fn list_media_files(&self) -> Vec<MediaFileItem> {
@@ -2024,6 +2160,7 @@ impl DualScreenEngine {
         let config = self.config.lock().unwrap().clone();
         let hardware = self.hw_status.lock().unwrap().clone();
         let health = json!({"dependencies":self.dependencies,"save_error":self.save_error.lock().unwrap().clone(),
+            "static_reuses":self.static_reuses.load(Ordering::Relaxed),
             "renders":self.render_count.load(Ordering::Relaxed),"previews":self.preview_count.load(Ordering::Relaxed),
             "config_revision":self.config_revision.load(Ordering::Relaxed),
             "subscribers":[self.preview_vk03_tx.receiver_count(),self.preview_b360_tx.receiver_count()]});
@@ -2112,4 +2249,35 @@ fn list_media_paths_in(dir: &Path) -> Vec<String> {
         .collect();
     items.sort_by(|a, b| b.0.cmp(&a.0));
     items.into_iter().map(|(_, p)| p).collect()
+}
+
+#[cfg(test)]
+mod connection_tests {
+    use super::*;
+    #[test]
+    fn lost_screen_clears_only_its_own_status() {
+        let mut st = HardwareStatus {
+            mythcool_running: false,
+            vk03_connected: true,
+            b360_connected: true,
+            vk03_fps_actual: 24.,
+            b360_fps_actual: 12.,
+            vk03_sn: "A".into(),
+            b360_sn: "B".into(),
+            message: String::new(),
+            last_error: String::new(),
+        };
+        st.disconnect("vk03");
+        assert!(!st.vk03_connected && st.vk03_sn.is_empty());
+        assert_eq!(st.vk03_fps_actual, 0.);
+        assert!(st.b360_connected && st.message.contains("B360 在线"));
+        assert_eq!(st.b360_sn, "B");
+        assert_eq!(st.b360_fps_actual, 12.);
+        st.disconnect("b360");
+        assert!(st.b360_sn.is_empty() && st.message.contains("等待屏幕"));
+        st.vk03_connected = true;
+        st.b360_connected = true;
+        st.update_message();
+        assert!(st.message.contains("双屏已就绪"));
+    }
 }

@@ -1,4 +1,4 @@
-//! Live Dual-Screen Wallpaper Engine (17 illustrations, 6 live utilities + custom uploads)
+//! Dual-screen gallery with shared and B360-only designs, live utilities and custom uploads.
 //! with Ken Burns smooth drift, themed ambient particles, audio beat reactivity, and glass HUD.
 
 use std::collections::{HashMap, HashSet};
@@ -144,6 +144,33 @@ impl LiveWallpaperRenderer {
             }
         }
 
+        for &(id, name, style) in super::b360::PRINTS
+            .iter()
+            .chain(super::b360::ART)
+            .chain(super::b360::METERS)
+        {
+            let meter = super::b360::meter(id);
+            items.push(WallpaperEntry {
+                thumb_url: format!("/api/wallpapers/{id}/thumb"),
+                id: id.into(),
+                name: name.into(),
+                tag: if meter {
+                    style.into()
+                } else if id.starts_with("b360_print_") {
+                    "B360 版画".into()
+                } else {
+                    "B360 插画".into()
+                },
+                particle: if meter { "none".into() } else { style.into() },
+                accent: "#68e1dc".into(),
+                builtin: true,
+                animated: false,
+                vk03_file: String::new(),
+                b360_file: String::new(),
+                custom_path: None,
+            });
+        }
+
         // 2. Custom uploaded wallpapers in %LOCALAPPDATA%\ValkyrieDualStudio\wallpapers\custom
         let custom_dir = &app_paths().custom_wallpapers_dir;
         if let Ok(rd) = fs::read_dir(custom_dir) {
@@ -253,7 +280,9 @@ impl LiveWallpaperRenderer {
             }
         }
 
-        let decoded = if entry.builtin {
+        let decoded = if let Some(tile) = super::b360::tile(&entry.id) {
+            tile.clone()
+        } else if entry.builtin {
             let fname = if role == "vk03" {
                 &entry.vk03_file
             } else {

@@ -246,9 +246,9 @@ fn main() {
     let minimum = LogicalSize::new(initial.width.min(980.), initial.height.min(660.));
     let window = WindowBuilder::new()
         .with_title(if isolated {
-            "Valkyrie Studio 4.4 · 独立预览"
+            "Valkyrie Studio 4.4.3 · 独立预览"
         } else {
-            "Valkyrie Studio · 瓦尔基里双屏控制中心 4.4"
+            "Valkyrie Studio · 瓦尔基里双屏控制中心 4.4.3"
         })
         .with_visible(!check_ui)
         .with_inner_size(initial)
@@ -314,7 +314,7 @@ fn main() {
             })
             .with_url(&url)
             .with_initialization_script(
-                "window.__VALKYRIE_DESKTOP__ = true; window.__VALKYRIE_RUNTIME__ = 'Rust v4.4';",
+                "window.__VALKYRIE_DESKTOP__ = true; window.__VALKYRIE_RUNTIME__ = 'Rust v4.4.3';",
             )
             .build(&window);
         let had_timeout = boot.swap(1, Ordering::AcqRel) == 2;

@@ -8,7 +8,7 @@ const showcase = (() => {
     };
     const palettes = {
         iris: ['星雾紫', 'dark'], frost: ['冰川蓝', 'dark'], lagoon: ['深海青', 'dark'],
-        rose: ['晚樱粉', 'dark'], pearl: ['云朵白', 'light'], mist: ['薄荷白', 'light']
+        rose: ['晚樱粉', 'dark'], pearl: ['纸白', 'light'], mist: ['薄荷白', 'light']
     };
     const preview = $('theme-preview');
     const picker = $('skin-dialog');
@@ -111,23 +111,18 @@ const showcase = (() => {
         const active = document.activeElement?.dataset?.act;
         const hadFocus = el.contains(document.activeElement);
         el.innerHTML =
-            '<img class="feature-art" fetchpriority="high" alt="" draggable="false" src="' + artwork(item) + '">' +
-            '<div class="feature-copy"><div class="feature-mark">' + icon('sparkle',16) + '精选推荐</div>' +
-            '<h2>' + esc(item.title) + '</h2><p>' + esc(item.subtitle) + '</p>' +
-            '<div class="feature-buttons">' +
-            btn('th-quick','应用双屏',item.id,'feature-apply','dual') +
-            btn('th-preview','双屏预览',item.id,'feature-watch','eye') +
-            (item.category==='paper'?btn('th-paper',paperLabels[item.id],item.id,'feature-watch'):likeButton(item)) + '</div></div>' +
             '<div class="feature-controls">' +
-            btn('th-turn','','prev','turn','left','上一组推荐') +
-            '<div class="feature-dots">' +
-            featured.map((x,i) => '<button type="button" data-act="th-index" data-id="' + i +
-                '" aria-label="推荐 ' + esc(x.title) + '" title="' + esc(x.title) + '" aria-pressed="' + (focus===i) + '"><i></i></button>').join('') +
-            '</div>' + btn('th-turn','','next','turn','right','下一组推荐') + '</div>';
-        if (hadFocus) {
-            const target = active === 'th-index' ? '[data-act="th-index"][aria-pressed="true"]' :
-                active === 'th-turn' && lastDirection === 'prev' ? '[data-id="prev"]' : '[data-id="next"]';
-            el.querySelector(target)?.focus({preventScroll:true});
+            btn('th-turn','','prev','ghost','left','上一款推荐') +
+            btn('th-turn','','next','ghost','right','下一款推荐') + '</div>' +
+            '<button class="suggestion" data-act="th-preview" data-id="' + esc(item.id) +
+            '" title="预览 ' + esc(item.title) + '"><img alt="" src="' + artwork(item) + '">' +
+            '<b>' + esc(item.title) + '</b><span>' + esc(item.subtitle) + '</span></button>' +
+            '<div class="feature-buttons">' +
+            (item.category === 'paper' && paperLabels[item.id] ? btn('th-paper',paperLabels[item.id],item.id,'ghost') : likeButton(item)) +
+            btn('th-preview','预览',item.id) +
+            btn('th-quick','应用双屏',item.id,'feature-apply accent','dual') + '</div>';
+        if (hadFocus && active === 'th-turn') {
+            el.querySelector('[data-id="' + lastDirection + '"]')?.focus({preventScroll:true});
         }
         syncApplied();
     }
@@ -168,6 +163,8 @@ const showcase = (() => {
         const rows = matches();
         const simple = !keyword && category === 'all' && !onlyLiked;
         show('feature',simple);
+        show('displays',simple);
+        if (simple) refreshDisplays();
         for (const b of all('#topic-list button')) b.setAttribute('aria-pressed', String(b.dataset.id === category));
         const filter = $('theme-actions').querySelector('.only-liked');
         filter.setAttribute('aria-pressed', String(onlyLiked));
@@ -182,6 +179,23 @@ const showcase = (() => {
         html('collection-grid', markup);
         text('collect-status', '找到 ' + rows.length + ' 套主题');
         syncApplied();
+    }
+    function refreshDisplays() {
+        if (view !== 'collection' || (document.hidden && !window.__CHECK_GRAPHICS__) || nativeHidden || preview.open || picker.open || $('modal').open) return;
+        const region = $('displays').getBoundingClientRect();
+        if (!region.width || region.bottom <= $('section').getBoundingClientRect().top) return;
+        for (const role of roles) {
+            const layout = cfg[role + '_layout'];
+            const paper = cfg[role + '_mode'] === 'layout' && layout?.background === 'wallpaper'
+                && wallpapers.find(item => item.id === layout.wallpaper);
+            text('current-' + role, paper ? paper.name.split(' · ')[0] : sceneMode(cfg,role));
+            const img = $('home-' + role);
+            const now = Date.now();
+            if (img.complete && now - Number(img.dataset.last || 0) > 800) {
+                img.dataset.last = now;
+                img.src = '/api/snapshot/' + role + '?t=' + now;
+            }
+        }
     }
     function clearUndo() {
         undo = null;
@@ -452,7 +466,6 @@ const showcase = (() => {
                 focus=(focus+(id==='next'?1:-1)+featured.length)%featured.length;
                 drawFeature();
                 break;
-            case 'index': focus=Number(id); drawFeature(); break;
             case 'like':
                 try {await lib('theme_like',{id});}
                 catch(err){ if (preview.open) text('try-state',err.message); else throw err; }
@@ -501,5 +514,5 @@ const showcase = (() => {
         }
         if (preview.open) {stopPreview();renderPair(true);}
     }
-    return {init,load,open,act,syncSkin,syncLikes,syncApplied,onVisibility,refreshPaper};
+    return {init,load,open,act,refreshDisplays,syncSkin,syncLikes,syncApplied,onVisibility,refreshPaper};
 })();

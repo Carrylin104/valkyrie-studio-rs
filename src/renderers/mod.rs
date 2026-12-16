@@ -16,3 +16,4 @@ pub mod art;
 pub mod desk;
 
 pub mod desk_tools;
+pub mod b360;

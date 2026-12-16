@@ -44,21 +44,45 @@ struct HidRec {
 
 /// Discover all connected Valkyrie MS9132 panels and pair each HID (MI_00) with its Bulk (MI_03)
 /// device using Windows USB Composite Parent Instance IDs (`cfgmgr32` + `libusb0\Enum`).
-pub fn discover_panels(probe_flash: bool, swap_fallback: bool) -> Result<Vec<PanelInfo>, String> {
+pub fn discover_panels(
+    active: &[PanelInfo],
+    swap_fallback: bool,
+) -> Result<Vec<PanelInfo>, String> {
     let hid_cands = enumerate_hid_devices(VID, PID);
-    let bulk_devs = enumerate_bulk_devices(VID, PID)?;
-    if hid_cands.is_empty() || bulk_devs.is_empty() {
+    // Leave the live panel alone when looking for a missing companion.
+    let hid_cands: Vec<_> = hid_cands
+        .into_iter()
+        .filter(|h| {
+            !active.iter().any(|p| {
+                p.hid_path.eq_ignore_ascii_case(&h.path)
+                    || (!p.composite_parent.is_empty()
+                        && p.composite_parent.eq_ignore_ascii_case(&h.composite_parent))
+            })
+        })
+        .collect();
+    if hid_cands.is_empty() {
+        return Ok(Vec::new());
+    }
+    let bulk_devs: Vec<_> = enumerate_bulk_devices(VID, PID)?
+        .into_iter()
+        .filter(|b| {
+            !active.iter().any(|p| {
+                p.bulk_filename == b.filename
+                    || (!p.composite_parent.is_empty()
+                        && p.composite_parent.eq_ignore_ascii_case(&b.composite_parent))
+            })
+        })
+        .collect();
+    if bulk_devs.is_empty() {
         return Ok(Vec::new());
     }
 
     let mut hid_records = Vec::with_capacity(hid_cands.len());
     for hc in hid_cands {
         let mut flash_sn = String::new();
-        if probe_flash {
-            if let Ok(hdev) = HidDevice::open_path(&hc.path) {
-                let (sn, _raw) = hdev.read_flash_sn(true);
-                flash_sn = sn;
-            }
+        if let Ok(hdev) = HidDevice::open_path(&hc.path) {
+            let (sn, _raw) = hdev.read_flash_sn(true);
+            flash_sn = sn;
         }
         let parent = hc.composite_parent.clone();
         hid_records.push(HidRec {
@@ -112,7 +136,7 @@ pub fn discover_panels(probe_flash: bool, swap_fallback: bool) -> Result<Vec<Pan
     });
 
     let mut results = Vec::new();
-    let mut used_roles = HashSet::new();
+    let mut used_roles: HashSet<_> = active.iter().map(|p| p.role.clone()).collect();
 
     for (idx, (hi, bi)) in paired.into_iter().enumerate() {
         let hrec = &hid_records[hi];
@@ -188,6 +212,7 @@ struct PanelInner {
     first_frame_done: bool,
     frame_index: u64,
     wire_buf: Vec<u8>,
+    static_revision: Option<u64>,
 }
 
 /// Thread-safe controller for one MS9132 panel (VK03 360x960 or B360 320x240).
@@ -213,6 +238,7 @@ impl ValkyriePanel {
                 first_frame_done: false,
                 frame_index: 0,
                 wire_buf: Vec::with_capacity(frame_len),
+                static_revision: None,
             }),
         }
     }
@@ -252,6 +278,7 @@ impl ValkyriePanel {
         g.connected = true;
         g.first_frame_done = false;
         g.frame_index = 0;
+        g.static_revision = None;
         Ok(())
     }
 
@@ -261,6 +288,7 @@ impl ValkyriePanel {
         rotate: i32,
         brightness: f32,
         timeout_ms: i32,
+        static_revision: Option<u64>,
     ) -> Result<f64, String> {
         let t0 = Instant::now();
         let mut g = self.inner.lock().unwrap();
@@ -268,16 +296,20 @@ impl ValkyriePanel {
             return Err(format!("[{}] Panel not connected", self.info.role));
         }
 
-        encode_frame_into(
-            image,
-            self.info.width,
-            self.info.height,
-            rotate,
-            brightness,
-            &self.header,
-            &mut g.wire_buf,
-        );
+        // Each panel owns its last encoded wire buffer. Keep USB cadence unchanged.
+        if static_revision.is_none() || g.static_revision != static_revision {
+            encode_frame_into(
+                image,
+                self.info.width,
+                self.info.height,
+                rotate,
+                brightness,
+                &self.header,
+                &mut g.wire_buf,
+            );
 
+            g.static_revision = static_revision;
+        }
         let expected = self.frame_len;
         let written = {
             let bulk = g

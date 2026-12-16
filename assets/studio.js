@@ -15,6 +15,7 @@ const paths = {
     waveform:'M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4',
     motion:'M4 12c1.5-3.3 3.8-4.3 8 0s6.5 3.3 8 0M4 7c1.5-3.3 3.8-4.3 8 0s6.5 3.3 8 0M4 17c1.5-3.3 3.8-4.3 8 0s6.5 3.3 8 0',
     scenes: "M4 4h16v11H4zM1.5 8v10h16M8 21h13V10M10 7l4 2.5-4 2.5z",
+    cooler: "M4 4h16v14H4z M8 21h8 M6 13l3-4 3 4 3-6 3 3",
     themes: "M3 4h18v16H3z M3 16l5-5 4 4 3-3 6 6 M16 8h.01",
     layout: "M3 3h18v18H3z M3 10h18 M14 10v11 M7 6.5h3",
     modes: "M12 2l2.3 7.7L22 12l-7.7 2.3L12 22l-2.3-7.7L2 12l7.7-2.3zM4 2v4M2 4h4",
@@ -69,7 +70,7 @@ const safeColor = s => /^#[a-f0-9]{6}$/i.test(s) ? s : '#65d6ff';
 const pad = n => String(n).padStart(2, '0');
 const timer = n => pad(Math.floor(n / 60)) + ':' + pad(Math.floor(n % 60));
 const rolesText = { both: '双屏', vk03: 'VK03', b360: 'B360' };
-const views = { collection: '主题中心', scenes: '我的场景', themes: '双屏壁纸', layout: '布局设计', modes: '创意模式', player: '媒体播放', monitor: '硬件监控', deck: '触控与镜像', rules: '自动切换', devices: '设备与校准' };
+const views = { collection: '主题中心', scenes: '我的场景', cooler: 'B360 专区', themes: '双屏壁纸', layout: '布局设计', modes: '创意模式', player: '媒体播放', monitor: '硬件监控', deck: '触控与镜像', rules: '自动切换', devices: '设备与校准' };
 const modeList = {
     vk03: { wallpaper: '动态壁纸', panorama: '跨屏动画', layout: '自由布局', music: '音乐台', clock: '翻页时钟', deck: '触控面板', video: '视频播放', mirror: '桌面镜像', pet: '像素猫', dino: '恐龙跑酷', matrix: '数字雨', testcard: '校准卡' },
     b360: { wallpaper: '动态壁纸', panorama: '跨屏动画', layout: '自由布局', music: '旋转黑胶', clock: '番茄进度环', deck: '温控仪表', video: '视频播放', mirror: '桌面镜像', pet: '桌宠心率', dino: '街机计分', matrix: '数字雨', testcard: '校准卡' }
@@ -204,7 +205,7 @@ async function actTouch(x, y, gesture) {
         fail(e);
     }
 }
-function autoFold() { return ['layout', 'devices', 'monitor', 'rules', 'deck'].includes(view); }
+function autoFold() { return ['cooler', 'layout', 'devices', 'monitor', 'rules', 'deck'].includes(view); }
 function streams() {
     if (exited) return;
     const hidden = nativeHidden || document.hidden;
@@ -272,6 +273,10 @@ async function refresh() {
                     const cards=all('.theme-tile[data-entry^="paper_"]');
                     if(cards.length!==6 || !$('feature').querySelector('[data-act="th-paper"]')) throw Error('实用壁纸加载失败');
                     await Promise.all(cards.map(el=>{const img=el.querySelector('img'); img.loading='eager';return img.decode();}));
+                    const screens = all('#displays img');
+                    await Promise.all(screens.map(img => img.decode()));
+                    if (screens.length !== 2 || screens[0].naturalWidth !== 960 || screens[1].naturalWidth !== 320)
+                        throw Error('首页双屏预览加载失败');
                     await editPaper('paper_tasks');
                     if(!$('desk-task-2') || !$('modal').open) throw Error('清单编辑器加载失败');
                     $('modal').close();
@@ -281,6 +286,14 @@ async function refresh() {
                     await editPaper('paper_timer');
                     if(!$('tool-minutes') || !$('tool-toggle')) throw Error('快捷计时加载失败');
                     $('modal').close();
+                    nav('cooler');
+                    const tiles = all('.cooler-item img');
+                    if (tiles.length !== 21 || all('.cooler-item img[data-dial]').length !== 8)
+                        throw Error('B360 专区加载失败');
+                    await Promise.all(tiles.map(img => { img.loading = 'eager'; return img.decode(); }));
+                    if (tiles.some(img => img.naturalWidth !== 320 || img.naturalHeight !== 240))
+                        throw Error('B360 预览尺寸错误');
+                    nav('collection');
                     let renderer = 'unavailable';
                     try {
                         const gl = document.createElement('canvas').getContext('webgl2');
@@ -405,9 +418,16 @@ function syncControls() {
         syncWallpaperFx();
 }
 function updatePane(changed) {
-    if (view === 'collection' && changed) showcase.syncApplied();
+    if (view === 'collection') {
+        if (changed) showcase.syncApplied();
+        showcase.refreshDisplays();
+    }
     if (view === 'scenes')
         renderScenes();
+    if (view === 'cooler') {
+        if (changed) renderCooler();
+        else refreshDials();
+    }
     if (view === 'themes' && changed)
         renderGallery();
     if (view === 'modes')
@@ -430,6 +450,7 @@ function renderLibraryViews() {
         renderScenes();
     if (view === 'rules')
         renderRules();
+    if (view === 'cooler') renderCooler();
     if (view === 'themes')
         renderGallery();
 }
@@ -463,6 +484,9 @@ function nav(next, confirmed = false, seed = null) {
             break;
         case 'scenes':
             renderScenes();
+            break;
+        case 'cooler':
+            renderCooler();
             break;
         case 'themes':
             renderThemes();
@@ -587,9 +611,106 @@ $('scene-file').onchange = async (e) => {
 };
 const fx = { ambient: '动态粒子', audio: '音乐律动', kenburns: '缓慢漫游', static: '纯净静态' };
 const segments = (id, items, act) => '<div id="' + id + '" class="segments">' + Object.entries(items).map(([k, v]) => btn(act, v, k)).join('') + '</div>';
-const wpOptions = () => Object.fromEntries(wallpapers.map(w => [w.id, w.name]));
+// The shared gallery and layout editor only contain material that fits either panel.
+const coolerOnly = w => w.builtin && w.id.startsWith('b360_');
+const isDial = w => w.id.startsWith('b360_m_');
+const isPrint = w => w.id.startsWith('b360_print_');
+const sharedWallpapers = () => wallpapers.filter(w => !coolerOnly(w));
+const wpOptions = () => Object.fromEntries(sharedWallpapers().map(w => [w.id, w.name]));
+let coolerFilter = 'all', coolerUndo = null, coolerBusy = false;
+function coolerState(c) {
+    return { b360_mode: c.b360_mode, b360_wallpaper: c.b360_wallpaper,
+        b360_wallpaper_fx: c.b360_wallpaper_fx, b360_wallpaper_hud: c.b360_wallpaper_hud };
+}
+function renderCooler() {
+    const list = wallpapers.filter(coolerOnly);
+    const current = cfg.b360_mode === 'wallpaper' ? cfg.b360_wallpaper : '';
+    const liked = w => book.favorites.includes(w.id);
+    const filters = { all: '全部', dial: '表盘', print: '版画', art: '插画', fav: '已收藏' };
+    const canUndo = coolerUndo && current === coolerUndo.id;
+    const buttons = Object.entries(filters).map(([id, label]) =>
+        '<button type="button" data-act="cooler-filter" data-id="' + id +
+        '" class="' + (id === coolerFilter ? 'selected' : '') + '" aria-pressed="' +
+        (id === coolerFilter) + '">' + label + '</button>').join('');
+    const toolbar = '<div class="cooler-bar spread wrap"><div class="segments" role="group" aria-label="B360 分类">' +
+        buttons + '</div><div class="row wrap"><span class="muted">仅应用到 B360</span>' +
+        (canUndo ? btn('cooler-undo','恢复上一款','','accent','undo') : '') + '</div></div>';
+    function card(w) {
+        const active = current === w.id;
+        const name = esc(w.name), id = esc(w.id);
+        const favorite = liked(w), dial = isDial(w);
+        return '<article class="cooler-item' + (active ? ' in-service' : '') + '">' +
+            '<button class="cooler-apply" type="button" data-act="cooler-apply" data-id="' + id +
+            '" aria-pressed="' + active + '" aria-label="' + (active ? 'B360 正在显示：' : '仅应用到 B360：') + name + '">' +
+            '<img' + (dial ? ' data-dial' : '') + ' width="320" height="240" alt="" loading="lazy" src="' +
+            esc(wpURL(w.id)) + '"><span class="cooler-caption"><b>' + name + '</b>' +
+            (active ? '<span>' + icon('check',15) + ' 使用中</span>' : '') +
+            '</span></button><button class="icon ghost cooler-like" data-act="wp-favorite" data-id="' +
+            id + '" type="button" title="' + (favorite ? '取消收藏' : '收藏') +
+            '" aria-pressed="' + favorite + '" aria-label="收藏' + name + '">' + icon('heart',18) + '</button>' +
+            (dial ? '<p>' + esc(w.tag) + '</p>' : '') + '</article>';
+    }
+    function section(kind, title, hint) {
+        if (!['all', 'fav', kind].includes(coolerFilter)) return '';
+        const cards = list.filter(w => {
+            const category = isDial(w) ? 'dial' : isPrint(w) ? 'print' : 'art';
+            return category === kind && (coolerFilter !== 'fav' || liked(w));
+        });
+        if (!cards.length) return '';
+        return '<section class="cooler-band"><div class="spread wrap"><h2>' + title +
+            '</h2><p>' + hint + '</p></div><div class="cooler-grid">' +
+            cards.map(card).join('') + '</div></section>';
+    }
+    const focus = $('cooler').contains(document.activeElement) ? document.activeElement.dataset : null;
+    const content = section('dial', '实时表盘', '缺失的读数显示为 --') +
+        section('print', '风景版画', '默认静态显示，关闭角标') +
+        section('art', '插画', '沿用当前动效与角标设置');
+    html('cooler', toolbar + (content || empty('还没有收藏。点击名称旁的心形图标即可收藏。')));
+    if (focus?.act) {
+        const target = all('#cooler button').find(b => b.dataset.act === focus.act && b.dataset.id === focus.id);
+        (target || $('cooler').querySelector('[aria-pressed="true"]'))?.focus({ preventScroll: true });
+    }
+}
+function refreshDials() {
+    if (document.hidden || nativeHidden || view !== 'cooler') return;
+    const top = $('section').getBoundingClientRect().top;
+    for (const img of all('#cooler img[data-dial]')) {
+        const r = img.getBoundingClientRect();
+        if (r.width && r.bottom > top && r.top < window.innerHeight && img.complete)
+            img.src = img.src.split('?')[0] + '?t=' + Date.now();
+    }
+}
+async function changeCooler(id) {
+    if (coolerBusy) return;
+    coolerBusy = true;
+    try {
+        const before = coolerState((await api('status?light=1')).config);
+        if (id) {
+            const item = wallpapers.find(w => coolerOnly(w) && w.id === id);
+            if (!item || before.b360_mode === 'wallpaper' && before.b360_wallpaper === id) return;
+            const settings = isPrint(item) ? { fx: 'static', hud: false } : {};
+            const result = await api('wallpapers/apply', { id, target: 'b360', ...settings });
+            cfg = result.config;
+            coolerUndo = { id, before };
+        } else {
+            if (!coolerUndo || before.b360_mode !== 'wallpaper' || before.b360_wallpaper !== coolerUndo.id) {
+                await refresh();
+                throw Error('小屏内容已经改变，未执行恢复。');
+            }
+            cfg = (await api('config', coolerUndo.before)).config;
+            coolerUndo = null;
+        }
+        await refresh();
+        if (st.health?.save_error) throw Error(st.health.save_error);
+        if (view === 'cooler') renderCooler();
+        toast(id ? '已应用到 B360' : '已恢复 B360 上一款');
+    } finally {
+        coolerBusy = false;
+    }
+}
+
 function renderThemes() {
-    $('themes').innerHTML = head('壁纸画廊', '', btn('wp-import', '导入图片', '', '', 'upload')) +
+    $('themes').innerHTML = head('壁纸画廊', '', btn('nav', 'B360 专区', 'cooler', 'accent', 'cooler') + btn('wp-import', '导入图片', '', '', 'upload')) +
         '<div class="group stack"><div class="spread wrap"><div class="row wrap">' + sel('wp-target', rolesText, surface, '应用到') + segments('fx', fx, 'fx') + '</div><div class="row wrap">' + roles.map(r => toggle('wp-hud-' + r, r.toUpperCase() + ' 角标', cfg[r + '_wallpaper_hud'], 'data-key="' + r + '_wallpaper_hud"')).join('') + '</div></div>' +
         '<div class="spread wrap"><div class="row">' + segments('wp-source', { all: '全部', paper:'实用壁纸', fav: '收藏', custom: '本地' }, 'wp-filter') + '<span id="wp-count" class="muted"></span></div><div class="row">' +
         field('', '<input type="search" id="wp-search" placeholder="搜索名称或风格" value="' + esc(search) + '" aria-label="搜索壁纸">') +
@@ -607,7 +728,7 @@ function syncWallpaperFx() {
 }
 function orderedWallpapers() {
     const ranks = new Map(book.gallery_order.map((k, i) => [k, i]));
-    return [...wallpapers].sort((a, b) => (ranks.get(a.id) ?? 99999) - (ranks.get(b.id) ?? 99999));
+    return sharedWallpapers().sort((a, b) => (ranks.get(a.id) ?? 99999) - (ranks.get(b.id) ?? 99999));
 }
 function renderGallery() {
     if (!$('gallery'))
@@ -1069,7 +1190,7 @@ function deviceReadings() {
     const force = $('hardware-actions').querySelector('[data-act="hw-force"]');
     force.hidden = !h.mythcool_running;
     html('touch-state', '<p>' + esc(t.status) + '</p><p>映射坐标 ' + esc(t.last_xy.join(', ')) + '　原始坐标 ' + t.last_raw_x + ', ' + t.last_raw_y + '</p><p>最近操作 ' + esc(t.last_action || '无') + '　HID ' + esc(t.last_raw_hex || '—') + '</p>');
-    text('engine-info', '当前预览连接 ' + st.health.subscribers.join(' / ') + '　已渲染 ' + st.health.renders + ' 帧　预览编码 ' + st.health.previews + ' 帧');
+    text('engine-info', '当前预览连接 ' + st.health.subscribers.join(' / ') + '　已渲染 ' + st.health.renders + ' 帧　预览编码 ' + st.health.previews + ' 帧　静态复用 ' + st.health.static_reuses + ' 帧');
 }
 async function hardware(action) {
     const data = await api('hardware/' + action, {});
@@ -1173,6 +1294,17 @@ async function action(b) {
             $('scene-file').click();
             break;
         case 'wp-paper': await editPaper(id); break;
+        case 'cooler-filter':
+            coolerFilter = id;
+            renderCooler();
+            $('section').scrollTop = 0;
+            break;
+        case 'cooler-apply':
+            await changeCooler(id);
+            break;
+        case 'cooler-undo':
+            await changeCooler(null);
+            break;
         case 'wp-filter':
             filter = id;
             renderGallery();
@@ -1352,7 +1484,7 @@ document.addEventListener('change', ev => {
 window.addEventListener('DOMContentLoaded', () => {
     document.body.classList.toggle('desktop', desktop);
     all('[data-icon]').forEach(b => b.innerHTML = icon(b.dataset.icon));
-    $('nav').innerHTML = Object.entries(views).map(([id, label], i) => ([4,7].includes(i) ? '<hr>' : '') + btn('nav', label, id, 'nav-item', id)).join('');
+    $('nav').innerHTML = Object.entries(views).map(([id, label]) => (['modes','deck'].includes(id) ? '<hr>' : '') + btn('nav', label, id, 'nav-item', id)).join('');
     initStage();
     showcase.init();
     poll();

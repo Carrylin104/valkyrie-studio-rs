@@ -1,6 +1,6 @@
 [package]
 name = "valkyrie-studio"
-version = "4.4.0"
+version = "4.4.3"
 edition = "2021"
 description = "Valkyrie Dual Studio — Native Rust dual-screen controller for VK03 & B360 MS9132 displays"
 

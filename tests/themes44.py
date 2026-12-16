@@ -43,7 +43,7 @@ def exercise(root):
         assert a.state()['health']['subscribers']==[0,0]
         print('PASS 50 full resolution previews, no output mutation')
         stock=[w for w in a.fetch('wallpapers')['items'] if w['builtin']]
-        assert len(stock)==23
+        assert len(stock)==44 and sum(w["id"].startswith("b360_") for w in stock)==21
         tools=[item for item in entries if item['category']=='utility']
         assert len(tools)==4
         papers=[item for item in entries if item['category']=='paper']

@@ -316,6 +316,9 @@ impl Vk03TouchListener {
             if cands.is_empty() {
                 {
                     let mut s = self.state.lock().unwrap();
+                    if self.generation.load(Ordering::SeqCst) != generation {
+                        return;
+                    }
                     s.available = false;
                     s.status = "未检测到 VK03 触控设备 (374A:A401)".into();
                 }
@@ -387,6 +390,11 @@ impl Vk03TouchListener {
                     let mut s = self.state.lock().unwrap();
                     if s.active_handle == Some(handle.0 as isize) {
                         s.active_handle = None;
+                        if self.generation.load(Ordering::SeqCst) == generation {
+                            s.available = false;
+                            s.was_down = false;
+                            s.status = "触控连接已断开，正在重连".into();
+                        }
                     }
                 }
                 unsafe {
@@ -398,6 +406,9 @@ impl Vk03TouchListener {
             if !opened {
                 {
                     let mut s = self.state.lock().unwrap();
+                    if self.generation.load(Ordering::SeqCst) != generation {
+                        return;
+                    }
                     s.available = false;
                     s.status = "已发现触控设备 (Web 画布点击可用；物理直读受系统独占保护)".into();
                 }

@@ -2,7 +2,21 @@
 
 面向 Windows x64 的双屏控制台，用 Rust 编写。可以在同一个窗口里为 VK03 机箱触控屏和 B360 水冷屏搭配画面，分别调整布局、亮度、方向和帧率。未连接设备时也能预览。
 
-**[下载 Windows 版 v4.4.0](https://github.com/Carrylin104/valkyrie-studio-rs/releases/download/v4.4.0/ValkyrieStudio-4.4.0-win64.zip)** · [发布说明与校验文件](https://github.com/Carrylin104/valkyrie-studio-rs/releases/tag/v4.4.0) · [可导入的主题示例](examples)
+**[下载 Windows x64 v4.4.3](https://github.com/Carrylin104/valkyrie-studio-rs/releases/download/v4.4.3/ValkyrieStudio-4.4.3-win64.zip)** · [发布说明与校验文件](https://github.com/Carrylin104/valkyrie-studio-rs/releases/tag/v4.4.3) · [可导入的主题示例](examples)
+
+### 4.4.3 · 双屏工作台
+
+- 首页按两块屏的实际比例显示当前画面。点 VK03 进入布局设计，点 B360 打开水冷屏专区。
+- B360 有 8 款实时表盘、4 张风景版画和 9 张插画。点画面切换水冷屏，点心形收藏。点「恢复上一款」可恢复上一次切换前的画面、动效和角标设置。
+- 版画默认静态显示并关闭角标。插画沿用 B360 当前的动效与角标，可在「双屏壁纸」中调整。
+- 表盘每秒采样。「双环总览」显示 CPU 和内存占用、核显温度、CPU 频率。「流量波形」显示上传与下载速率以及下载历史。缺失读数显示为 --。
+
+### 4.4.1 本地优化版
+
+- 静态壁纸关闭监控叠层后，画面没有变化时可复用上一帧和编码结果。实用壁纸、监控读数和校准画面仍会刷新。在「设备与校准」查看静态复用计数。
+- 展开预览和更改设置时主动唤醒对应渲染线程。VK03 默认方向的画面在转换颜色时直接旋转，省去一张中间图。
+- 单屏掉线时更新连接状态，清除该屏旧帧率和序列号，优先重查缺失设备。正式使用前请验证实物重连。
+- 沿用 4.4 配置路径。可用 [4.4.0 运行包](https://github.com/Carrylin104/valkyrie-studio-rs/releases/tag/v4.4.0) 回退。
 
 | VK03 机箱触控屏 · 960 × 360 | B360 水冷屏 · 320 × 240 |
 | --- | --- |
@@ -24,7 +38,7 @@
 
 ## 功能
 
-- **主题中心**提供 25 套可编辑双屏主题、23 张内置壁纸和 6 套控制台配色。可以搜索、收藏、分别应用到单屏或双屏。
+- **主题中心**提供 25 套可编辑双屏主题、23 张通用内置壁纸和 6 套控制台配色。可以搜索、收藏、分别应用到单屏或双屏。
 - **实用壁纸**包括喝水打卡、快捷计时、三件事、重要日、下班时刻和年度进度。支持跨午夜班次。快捷计时和番茄钟独立运行。
 - **布局与场景**支持调整文字、时钟、图表、图片和触控按钮的位置，按时间、温度、前台应用或媒体状态自动切换。
 - **媒体与监控**支持本地媒体、音乐频谱、歌词、硬件数据与网络速率。视频播放需要另行安装 FFmpeg，元数据读取使用 ffprobe。
@@ -41,20 +55,21 @@
 在 Windows x64 安装 Rust、MinGW-w64 和 PowerShell，确保 `windres` 在 PATH 中。本版本使用 `x86_64-pc-windows-gnu` 工具链构建。前端使用原生 HTML、CSS 和 JavaScript，编译时一并嵌入程序。
 
 ```powershell
-git clone https://github.com/Carrylin104/valkyrie-studio-rs.git
-Set-Location valkyrie-studio-rs
+# 在本版本源码根目录执行
 .\build.ps1
 ```
 
-输出位于 `dist-v44`。依赖已缓存时可以加 `-Offline`。测试需要 Python 3.10 或更高版本以及 requests、Pillow、psutil。
+输出位于 `dist-v443`。依赖已缓存时可以加 `-Offline`。测试需要 Python 3.10 或更高版本以及 requests、Pillow、psutil。
 
 ```powershell
 python -m pip install requests Pillow psutil
 .\build.ps1 -RunTests
-python -X utf8 -B tests/desktop_check.py dist-v44/ValkyrieDualStudio.exe
+python -X utf8 -B tests/desktop_check.py dist-v443/ValkyrieDualStudio.exe
+# 可选：需已安装 Playwright 和 Chromium，检查 B360 专区交互
+python -X utf8 -B tests/b360.py dist-v443/ValkyrieDualStudio.exe --ui
 ```
 
-`-RunTests` 运行 Rust 单元测试和独立预览回归测试。桌面自检需要可用的 WebView2 环境。实物触控、USB 拔插重连和真实媒体会话仍需在对应硬件上验证。
+`-RunTests` 运行 Rust 单元测试、独立预览、主题兼容和双屏性能回归测试。桌面自检需要可用的 WebView2 环境。实物触控、USB 拔插重连和真实媒体会话仍需在对应硬件上验证。
 
 ## 项目结构
 

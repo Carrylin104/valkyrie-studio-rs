@@ -44,7 +44,7 @@ impl Calibration {
         self.active = None;
         self.points.clear();
     }
-    fn active(&mut self) -> bool {
+    pub(crate) fn active(&mut self) -> bool {
         if self
             .active
             .is_some_and(|t| t.elapsed() > Duration::from_secs(60))

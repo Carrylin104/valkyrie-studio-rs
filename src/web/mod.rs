@@ -412,7 +412,7 @@ async fn get_wallpapers(State(st): State<AppState>) -> Json<Value> {
 
 /// Only bundled image bytes are available here. User files stay in the wallpaper renderer.
 async fn get_artwork(State(st): State<AppState>, AxumPath(id): AxumPath<String>) -> Response {
-    if crate::renderers::desk::owns(&id) {
+    if crate::renderers::desk::owns(&id) || crate::renderers::b360::owns(&id) {
         return get_wallpaper_thumb(State(st), AxumPath(id)).await;
     }
     let Some(entry) = st
@@ -445,6 +445,36 @@ async fn get_wallpaper_thumb(
     State(st): State<AppState>,
     AxumPath(wp_id): AxumPath<String>,
 ) -> Response {
+    if crate::renderers::b360::owns(&wp_id) {
+        let data = tokio::task::spawn_blocking(move || {
+            let image = if crate::renderers::b360::meter(&wp_id) {
+                crate::renderers::b360::render(&wp_id, &st.engine.telemetry.snapshot())
+            } else {
+                st.engine
+                    .wallpaper_renderer
+                    .render("b360", &wp_id, "static", false, None, None, 0.)
+            };
+            let mut out = Vec::new();
+            image::codecs::jpeg::JpegEncoder::new_with_quality(&mut out, 92)
+                .encode_image(&image)
+                .ok()?;
+            Some(out)
+        })
+        .await
+        .ok()
+        .flatten();
+        return match data {
+            Some(bytes) => (
+                [
+                    (header::CONTENT_TYPE, "image/jpeg"),
+                    (header::CACHE_CONTROL, "no-store"),
+                ],
+                bytes,
+            )
+                .into_response(),
+            None => StatusCode::INTERNAL_SERVER_ERROR.into_response(),
+        };
+    }
     if crate::renderers::desk::owns(&wp_id) {
         let data =
             tokio::task::spawn_blocking(move || st.engine.wallpaper_renderer.papers.jpeg(&wp_id))
